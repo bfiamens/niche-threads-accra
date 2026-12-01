@@ -48,3 +48,7 @@
 - Receipt line-item list not yet seen in a browser: the launch gate blocked adding a test item while checkout was closed.
 ## Reminders
 - [ ] Connect Paystack (owner will connect account later; then build automatic MoMo/card checkout)
+
+## Redesign review checkpoints
+- [ ] Approve the one-product-page preview plan before further redesign work (waiting for owner review).
+- Subsequent page batches and new features require separate review; do not implement them automatically.
