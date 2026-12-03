@@ -46,9 +46,12 @@
 - Owner area opens for an account with owner access and shows the full "Before opening checkout" checklist; a signed-in customer without owner access is refused.
 - Contacts and quotes are stored in the owner Inbox (More → Database → contact_messages / shipping_quotes); owner email is not sending yet.
 - Receipt line-item list not yet seen in a browser: the launch gate blocked adding a test item while checkout was closed.
+- Redesigned product page checked at 1280×1800, 503×577 and 390×844: images load, size M persists in the bag after reload, expandable details work, German controls render, and pre-orders exclude ready-to-wear suggestions; all 11 existing tests pass.
 ## Reminders
 - [ ] Connect Paystack (owner will connect account later; then build automatic MoMo/card checkout)
 
 ## Redesign review checkpoints
-- [ ] Approve the one-product-page preview plan before further redesign work (waiting for owner review).
+- [x] Approve the one-product-page preview plan before further redesign work.
+- [x] Complete and verify the product-page preview, then pause for owner review.
+- [ ] Owner review of the product-page preview before authorising the next redesign batch.
 - Subsequent page batches and new features require separate review; do not implement them automatically.
