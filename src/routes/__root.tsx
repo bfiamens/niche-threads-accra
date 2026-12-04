@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -128,6 +129,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useLocation({ select: location => location.pathname });
+  const isOwnerWorkspace = pathname === '/admin' || pathname === '/owner';
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange(event => {
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
@@ -142,12 +145,12 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
         <CartProvider>
-          <SiteHeader />
+          {!isOwnerWorkspace && <SiteHeader />}
           <main className="min-h-[60vh]">
             <Outlet />
           </main>
-          <Newsletter />
-          <SiteFooter />
+          {!isOwnerWorkspace && <Newsletter />}
+          {!isOwnerWorkspace && <SiteFooter />}
           <Toaster position="bottom-center" />
         </CartProvider>
       </I18nProvider>

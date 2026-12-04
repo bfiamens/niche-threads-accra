@@ -53,8 +53,11 @@
 ## Owner statistics and messaging
 - [x] Connect and verify sales charts, stock bars and customer enquiry shortcuts in the owner area.
 - [x] Verify customer message readback and handled/reopen controls, with email/phone contact actions.
-- [ ] Live in-shop chat: awaiting the owner's messaging choice; current contact-form inbox is available.
+- [x] Choose the contact-form inbox with email/phone replies for launch; defer live chat until it is needed.
+- [x] Separate the owner entrance at /admin, remove its public footer link and verify customer access stays blocked.
+- [ ] Further appearance changes: agree the next review checkpoint with the owner before redesigning more pages.
 - Verified with the owner session on desktop and 393×577 phone: charts render, stock shortcut opens inventory, a submitted enquiry reads back, handled/reopen persists, and reply links work; temporary test message removed. 13 sales/stock/retail tests passed.
+- Admin entrance verified: owner account shortcut opens /admin; /owner bookmarks redirect; storefront header/footer/newsletter are absent from the workspace; signed-out visitors reach sign-in and a signed-in ordinary customer is refused private records. Six routing/statistics tests passed.
 
 ## Redesign review checkpoints
 - [x] Approve the one-product-page preview plan before further redesign work.

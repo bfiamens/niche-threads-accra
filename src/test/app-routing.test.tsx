@@ -14,4 +14,18 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it('keeps /admin under the authenticated layout', () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes('/admin');
+    expect(matches.map(match => match.routeId)).toContain('/_authenticated');
+    expect(matches.at(-1)?.routeId).toBe('/_authenticated/admin');
+  });
+
+  it('keeps old /owner bookmarks under the authenticated layout', () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes('/owner');
+    expect(matches.map(match => match.routeId)).toContain('/_authenticated');
+    expect(matches.at(-1)?.routeId).toBe('/_authenticated/owner');
+  });
 });

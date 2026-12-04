@@ -75,7 +75,6 @@ export function SiteFooter() {
           {(["about", "privacy", "terms"] as const).map((k) => (
             <Link key={k} to="/policies/$key" params={{ key: k }}>{t(`p_${k}` as TKey)}</Link>
           ))}
-          <Link to="/owner">{t('owner')}</Link>
         </div>
         <p className="border-t border-border pt-6 text-xs text-muted-foreground md:col-span-4">{t("foot_pay")}</p>
       </div>
