@@ -58,26 +58,26 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
     </div>
 
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
-      <button type="button" onClick={() => onNavigate('orders')} className="bg-background p-4 text-left transition-colors hover:bg-secondary">
+      <Button variant="ghost" onClick={() => onNavigate('orders')} className="block h-auto whitespace-normal rounded-none bg-background p-4 text-left">
         <span className="block text-xs text-muted-foreground">Awaiting payment</span>
         <span className="mt-2 block text-2xl tabular-nums">{sales.pending}</span>
-      </button>
-      <button type="button" onClick={() => onNavigate('inbox')} className="bg-background p-4 text-left transition-colors hover:bg-secondary">
+      </Button>
+      <Button variant="ghost" onClick={() => onNavigate('inbox')} className="block h-auto whitespace-normal rounded-none bg-background p-4 text-left">
         <span className="block text-xs text-muted-foreground">Open enquiries</span>
         <span className="mt-2 block text-2xl tabular-nums">{openEnquiries}</span>
-      </button>
-      <button type="button" onClick={() => onNavigate('products')} className="bg-background p-4 text-left transition-colors hover:bg-secondary">
+      </Button>
+      <Button variant="ghost" onClick={() => onNavigate('products')} className="block h-auto whitespace-normal rounded-none bg-background p-4 text-left">
         <span className="block text-xs text-muted-foreground">Units available</span>
         <span className="mt-2 block text-2xl tabular-nums">{availableUnits}</span>
-      </button>
-      <button type="button" onClick={() => onNavigate('inbox')} className="bg-background p-4 text-left transition-colors hover:bg-secondary">
+      </Button>
+      <Button variant="ghost" onClick={() => onNavigate('inbox')} className="block h-auto whitespace-normal rounded-none bg-background p-4 text-left">
         <span className="block text-xs text-muted-foreground">Newsletter list</span>
         <span className="mt-2 block text-2xl tabular-nums">{subscribers.length}</span>
-      </button>
+      </Button>
     </div>
 
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]">
-      <section aria-labelledby="sales-chart-heading">
+      <section aria-labelledby="sales-chart-heading" className="min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="eyebrow">Store performance</p>
@@ -85,7 +85,7 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
             <p className="mt-2 text-sm text-muted-foreground">Paid orders only · delivery fees excluded</p>
           </div>
           <div className="flex rounded-md border p-1" aria-label="Sales chart period">
-            {([7, 30] as const).map(days => <button key={days} type="button" onClick={() => setRange(days)} aria-pressed={range === days} className={`rounded px-3 py-1.5 text-xs transition-colors ${range === days ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-secondary'}`}>{days} days</button>)}
+            {([7, 30] as const).map(days => <Button key={days} size="sm" variant={range === days ? 'default' : 'ghost'} onClick={() => setRange(days)} aria-pressed={range === days}>{days} days</Button>)}
           </div>
         </div>
         <ChartContainer
@@ -123,6 +123,24 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
         <p className="mt-7 text-xs leading-relaxed text-muted-foreground">Pre-order capacity and hidden products are kept out of this available-stock total.</p>
       </section>
     </div>
+
+    <section className="border-t pt-8" aria-labelledby="recent-enquiries-heading">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 id="recent-enquiries-heading" className="text-2xl">Customer enquiries</h2>
+        <Button variant="outline" onClick={() => onNavigate('inbox')}>Open inbox<ArrowRight /></Button>
+      </div>
+      <div className="mt-4 divide-y">
+        {messages.slice(0, 3).map(message => <article key={message.id} className="py-4">
+          <div className="flex flex-wrap justify-between gap-2 text-sm">
+            <p className="font-medium break-words">{message.name}</p>
+            <span className="text-xs text-muted-foreground">{message.handled ? 'Handled' : 'New'} · {new Date(message.created_at).toLocaleDateString('en-GH')}</span>
+          </div>
+          <p className="mt-2 line-clamp-2 break-words text-sm text-muted-foreground">{message.message}</p>
+        </article>)}
+        {!messages.length && <p className="py-5 text-sm text-muted-foreground">No customer messages yet.</p>}
+      </div>
+      {quotes.some(quote => quote.status === 'new') && <p className="mt-3 text-sm text-muted-foreground">{quotes.filter(quote => quote.status === 'new').length} international quote requests awaiting review.</p>}
+    </section>
 
     <div className="grid gap-12 border-t pt-10 md:grid-cols-2">
       <section>

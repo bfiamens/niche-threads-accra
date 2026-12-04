@@ -35,3 +35,4 @@ use the editor.
 - Owner mutations use authenticated server functions with a server-side role check; customer profiles never contain roles.
 - Newsletter collection stores explicit consent through a validated database function; sending campaigns requires a dedicated marketing service.
 - Enforce launch checkout gates and ordered-size validation in database triggers so direct RPC calls cannot bypass storefront restrictions.
+- Keep owner statistics in the shared owner-stats module and render them through OwnerOverview; enquiries reuse stored contact and quote records, with external reply links rather than implying live chat.

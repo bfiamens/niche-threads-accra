@@ -50,6 +50,12 @@
 ## Reminders
 - [ ] Connect Paystack (owner will connect account later; then build automatic MoMo/card checkout)
 
+## Owner statistics and messaging
+- [x] Connect and verify sales charts, stock bars and customer enquiry shortcuts in the owner area.
+- [x] Verify customer message readback and handled/reopen controls, with email/phone contact actions.
+- [ ] Live in-shop chat: awaiting the owner's messaging choice; current contact-form inbox is available.
+- Verified with the owner session on desktop and 393×577 phone: charts render, stock shortcut opens inventory, a submitted enquiry reads back, handled/reopen persists, and reply links work; temporary test message removed. 13 sales/stock/retail tests passed.
+
 ## Redesign review checkpoints
 - [x] Approve the one-product-page preview plan before further redesign work.
 - [x] Complete and verify the product-page preview, then pause for owner review.
