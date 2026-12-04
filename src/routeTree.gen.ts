@@ -23,6 +23,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as ThriftRouteImport } from './routes/thrift'
 import { Route as TrackRouteImport } from './routes/track'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedOwnerRouteImport } from './routes/_authenticated/owner'
 import { Route as OrderTokenRouteImport } from './routes/order.$token'
 import { Route as PoliciesKeyRouteImport } from './routes/policies.$key'
@@ -97,6 +98,11 @@ const TrackRoute = TrackRouteImport.update({
   path: '/track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedOwnerRoute = AuthenticatedOwnerRouteImport.update({
   id: '/owner',
   path: '/owner',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
   '/policies/$key': typeof PoliciesKeyRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
   '/policies/$key': typeof PoliciesKeyRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
   '/policies/$key': typeof PoliciesKeyRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/admin'
     | '/owner'
     | '/order/$token'
     | '/policies/$key'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/admin'
     | '/owner'
     | '/order/$token'
     | '/policies/$key'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/_authenticated/admin'
     | '/_authenticated/owner'
     | '/order/$token'
     | '/policies/$key'
@@ -358,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/owner': {
       id: '/_authenticated/owner'
       path: '/owner'
@@ -390,10 +409,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedOwnerRoute: typeof AuthenticatedOwnerRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedOwnerRoute: AuthenticatedOwnerRoute,
 }
 
