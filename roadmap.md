@@ -51,6 +51,7 @@
 - [ ] Connect Paystack (owner will connect account later; then build automatic MoMo/card checkout)
 
 ## Owner statistics and messaging
+- [x] Add Gmail and copy-address alternatives to owner email replies when no email app is configured.
 - [x] Connect and verify sales charts, stock bars and customer enquiry shortcuts in the owner area.
 - [x] Verify customer message readback and handled/reopen controls, with email/phone contact actions.
 - [x] Choose the contact-form inbox with email/phone replies for launch; defer live chat until it is needed.
