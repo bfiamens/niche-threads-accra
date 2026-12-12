@@ -1,53 +1,71 @@
-import { Link, useRouter, useLocation } from "@tanstack/react-router";
-import { useState } from "react";
-import { useI18n, type TKey } from "@/lib/i18n";
-import { useCart } from "@/lib/cart";
-import { money, productName, type Product } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { Link, useRouter, useLocation } from '@tanstack/react-router';
+import { useState } from 'react';
+import { useI18n, type TKey } from '@/lib/i18n';
+import { useCart } from '@/lib/cart';
+import { useWishlist } from '@/lib/wishlist';
+import { productName, type Product } from '@/lib/store';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { UserRound, ShoppingBag, ArrowLeft } from 'lucide-react';
+import { UserRound, ShoppingBag, ArrowLeft, Heart, Languages, ArrowUpRight } from 'lucide-react';
 import { Price } from '@/components/price';
+import { SearchPanel } from '@/components/search-panel';
+import { PhotoRequest } from '@/components/photo-request';
 
 export function LangSwitch({ className }: { className?: string }) {
-  const { locale, setLocale, t } = useI18n();
+  const { locale, setLocale } = useI18n();
+  const next = locale === 'en' ? 'de' : 'en';
   return (
-    <div className={cn("flex items-center gap-1 text-sm", className)} role="group" aria-label={t("language")}>
-      {(["en", "de"] as const).map((l) => (
-        <Button key={l} variant="ghost" type="button" onClick={() => setLocale(l)} aria-pressed={locale === l}
-          className={cn("rounded-full px-2.5 py-1 uppercase", locale === l ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
-          {l}
-        </Button>
-      ))}
-    </div>
+    <button type="button" onClick={() => setLocale(next)} className={cn('header-action uppercase', className)} aria-label={next === 'de' ? 'Switch to German' : 'Switch to English'} title={next === 'de' ? 'Auf Deutsch wechseln' : 'Switch to English'}>
+      <Languages className="size-[17px]" />
+      <span>{locale}</span>
+    </button>
+  );
+}
+
+export function Brand({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <Link to="/" className={cn('brand-link inline-flex items-center gap-2 font-serif text-[32px] leading-none tracking-[-0.04em]', inverse ? 'text-primary-foreground' : 'text-foreground')} aria-label="Niché home">
+      <span aria-hidden="true" className="brand-mark text-[18px] text-accent">✦</span>
+      <span aria-hidden="true">{'Niché'.split('').map((letter, index) => <span key={`${letter}-${index}`} className="brand-letter">{letter}</span>)}</span>
+    </Link>
   );
 }
 
 export function SiteHeader() {
   const { t, locale } = useI18n();
   const { count } = useCart();
+  const wishlist = useWishlist();
   const account = useQuery({ queryKey: ['session-identity'], queryFn: async () => (await supabase.auth.getUser()).data.user });
-  const router = useRouter(); const path = useLocation({ select: (l) => l.pathname });
+  const router = useRouter();
+  const path = useLocation({ select: location => location.pathname });
   const de = locale === 'de';
-  const nav: [string, string][] = [["/shop", t("nav_shop")], ["/thrift", t("nav_thrift")], ["/outfits", "Outfits"], ["/stories", de ? "Journal" : "Journal"], ["/help", t("nav_help")]];
+  const nav: [string, string][] = [['/shop', t('nav_shop')], ['/thrift', t('nav_thrift')], ['/outfits', 'Outfits'], ['/stories', 'Journal'], ['/help', t('nav_help')]];
+
   return (
-    <header className="print:hidden sticky top-0 z-20 bg-background/95 backdrop-blur">
-      <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-2 py-4 md:h-[76px] md:py-0">
+    <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 backdrop-blur-md print:hidden">
+      <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 py-3 md:h-[82px] md:gap-x-7 md:py-0">
         <div className="flex items-center gap-1">
-          {path !== "/" && <Button variant="ghost" size="icon" type="button" className="-ml-2" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: "/" }))} aria-label={de?'Zurück':'Back'} title={de?'Zurück':'Back'}><ArrowLeft/></Button>}
-          <Link to="/" className="font-serif text-[30px] leading-none">Niché</Link>
+          {path !== '/' && <Button variant="ghost" size="icon" type="button" className="-ml-2 size-9" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: '/' }))} aria-label={de ? 'Zurück' : 'Back'} title={de ? 'Zurück' : 'Back'}><ArrowLeft className="size-4" /></Button>}
+          <Brand />
         </div>
-        <nav className="order-3 col-span-3 flex gap-7 overflow-x-auto text-[14px] md:order-none md:col-span-1 md:justify-center">
-          {nav.map(([to, label]) => (
-            <Link key={to} to={to} className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "!text-foreground" }}>{label}</Link>
-          ))}
+        <nav className="order-3 col-span-3 flex gap-6 overflow-x-auto pb-1 text-[13px] md:order-none md:col-span-1 md:justify-center md:gap-7 md:pb-0" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
+          {nav.map(([to, label]) => <Link key={to} to={to} className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: '!text-foreground underline decoration-accent decoration-2 underline-offset-8' }}>{label}</Link>)}
         </nav>
-        <div className="flex items-center justify-end gap-2 text-[14px]">
-          <span className="hidden text-muted-foreground lg:inline">GH · GHS</span>
-          <LangSwitch className="hidden sm:flex" />
-          <Button asChild variant="ghost" size="icon"><Link to={account.data ? '/account' : '/auth'} aria-label={de?'Konto':'Account'} title={de?'Konto':'Account'}><UserRound/></Link></Button>
-          <Link to="/bag" className="flex items-center gap-1.5 whitespace-nowrap font-medium"><ShoppingBag className="size-4 sm:hidden"/>{t("bag")} ({count})</Link>
+        <div className="flex items-center justify-end gap-0.5">
+          <SearchPanel />
+          <span className="hidden sm:inline-flex"><PhotoRequest /></span>
+          <LangSwitch className="hidden md:inline-flex" />
+          <Button asChild variant="ghost" size="icon" className="hidden size-9 sm:inline-flex"><Link to={account.data ? '/account' : '/auth'} aria-label={de ? 'Konto' : 'Account'} title={de ? 'Konto' : 'Account'}><UserRound className="size-[18px]" /></Link></Button>
+          <Link to="/wishlist" className="header-action relative" aria-label={`${de ? 'Gespeicherte Stücke' : 'Saved pieces'} (${wishlist.count})`} title={de ? 'Gespeicherte Stücke' : 'Saved pieces'}>
+            <Heart className="size-[18px]" />
+            {wishlist.count > 0 && <span className="absolute right-0 top-0 grid size-4 place-items-center rounded-full bg-accent text-[9px] font-semibold text-accent-foreground">{wishlist.count}</span>}
+          </Link>
+          <Link to="/bag" className="header-action relative" aria-label={`${t('bag')} (${count})`} title={t('bag')}>
+            <ShoppingBag className="size-[18px]" />
+            <span className="min-w-3 text-[11px] tabular-nums">{count}</span>
+          </Link>
         </div>
       </div>
     </header>
@@ -55,28 +73,26 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const { t } = useI18n();
-  const col = "flex flex-col gap-2.5 text-sm text-muted-foreground [&_a:hover]:text-foreground";
+  const { t, locale } = useI18n();
+  const de = locale === 'de';
+  const col = 'flex flex-col gap-3 text-sm text-primary-foreground/65 [&_a]:transition-colors [&_a:hover]:text-primary-foreground';
   return (
-    <footer className="print:hidden bg-secondary py-16">
-      <div className="wrap grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-        <div>
-          <div className="font-serif text-[30px] leading-none">Niché</div>
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t("foot_tag")}</p>
-          <p className="mt-6 text-sm text-muted-foreground">Ghana · GHS</p>
-          <LangSwitch className="mt-2" />
+    <footer className="bg-primary text-primary-foreground print:hidden">
+      <div className="wrap py-14 md:py-20">
+        <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <Brand inverse />
+            <p className="mt-5 max-w-xs font-serif text-2xl leading-tight text-primary-foreground/90">{de ? 'Dein Stil beginnt mit einem guten Stück.' : 'Your style starts with one good piece.'}</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-primary-foreground/60">{t('foot_tag')}</p>
+          </div>
+          <div className={col}><p className="mb-1 text-xs uppercase tracking-[0.16em] text-primary-foreground">{t('foot_shop')}</p><Link to="/shop">{t('nav_shop')}</Link><Link to="/thrift">{t('nav_thrift')}</Link><Link to="/outfits">Outfits</Link><Link to="/stories">Journal</Link><Link to="/international">{t('abroad_link')}</Link></div>
+          <div className={col}><p className="mb-1 text-xs uppercase tracking-[0.16em] text-primary-foreground">{t('foot_help')}</p><Link to="/track">{t('nav_track')}</Link><Link to="/help">{t('nav_help')}</Link><Link to="/contact">{t('contact_us')}</Link><Link to="/policies/$key" params={{ key: 'delivery' }}>{t('p_delivery')}</Link><Link to="/policies/$key" params={{ key: 'returns' }}>{t('p_returns')}</Link></div>
+          <div className={col}><p className="mb-1 text-xs uppercase tracking-[0.16em] text-primary-foreground">{t('foot_company')}</p>{(['about', 'privacy', 'terms'] as const).map(key => <Link key={key} to="/policies/$key" params={{ key }}>{t(`p_${key}` as TKey)}</Link>)}</div>
         </div>
-        <div className={col}><p className="font-medium text-foreground">{t("foot_shop")}</p>
-          <Link to="/shop">{t("nav_shop")}</Link><Link to="/thrift">{t("nav_thrift")}</Link><Link to="/outfits">Outfits</Link><Link to="/stories">Journal</Link><Link to="/international">{t("abroad_link")}</Link></div>
-        <div className={col}><p className="font-medium text-foreground">{t("foot_help")}</p>
-          <Link to="/track">{t("nav_track")}</Link><Link to="/help">{t("nav_help")}</Link><Link to="/contact">{t("contact_us")}</Link>
-          <Link to="/policies/$key" params={{ key: "delivery" }}>{t("p_delivery")}</Link><Link to="/policies/$key" params={{ key: "returns" }}>{t("p_returns")}</Link></div>
-        <div className={col}><p className="font-medium text-foreground">{t("foot_company")}</p>
-          {(["about", "privacy", "terms"] as const).map((k) => (
-            <Link key={k} to="/policies/$key" params={{ key: k }}>{t(`p_${k}` as TKey)}</Link>
-          ))}
+        <div className="flex flex-col gap-5 pt-7 text-xs text-primary-foreground/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>Ghana · GH₵ &nbsp;·&nbsp; {t('foot_pay')}</p>
+          <LangSwitch className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" />
         </div>
-        <p className="border-t border-border pt-6 text-xs text-muted-foreground md:col-span-4">{t("foot_pay")}</p>
       </div>
     </footer>
   );
@@ -84,57 +100,49 @@ export function SiteFooter() {
 
 export function ProductCard({ p }: { p: Product }) {
   const { t, locale } = useI18n();
+  const wishlist = useWishlist();
   const [broken, setBroken] = useState(false);
-  const tag = p.stock <= 0 ? t("tag_sold") : p.preorder ? t("tag_preorder") : p.kind !== "thrift" && p.stock <= 2 ? t("tag_low") : null;
-  const sub = p.kind === "thrift" ? t("tag_thrift") : locale === "de" ? "Neu" : "New";
+  const saved = wishlist.has(p.id);
+  const tag = p.stock <= 0 ? t('tag_sold') : p.preorder ? t('tag_preorder') : p.kind !== 'thrift' && p.stock <= 2 ? t('tag_low') : null;
+  const sub = p.kind === 'thrift' ? t('tag_thrift') : locale === 'de' ? 'Neu' : 'New';
+  const name = productName(p, locale);
+
   return (
-    <Link to="/product/$id" params={{ id: p.id }} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-secondary">
-        {!broken && p.image_url ? (
-          <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
-            className={cn("h-full w-full object-contain p-[10%] drop-shadow-[0_6px_8px_rgb(0_0_0/0.18)] transition-transform group-hover:scale-[1.03]", p.stock <= 0 && "opacity-50")} />
-        ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
-        {tag && <span className="absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}
+    <article className="product-card group relative min-w-0">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-secondary">
+        <Link to="/product/$id" params={{ id: p.id }} className="block h-full w-full" aria-label={name}>
+          {!broken && p.image_url ? <img src={p.image_url} alt={name} loading="lazy" onError={() => setBroken(true)} className={cn('product-card-image h-full w-full object-contain p-[10%] drop-shadow-[0_10px_12px_rgb(0_0_0/0.12)]', p.stock <= 0 && 'opacity-50')} /> : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
+          <span className="absolute inset-x-3 bottom-3 hidden translate-y-2 rounded-full bg-background/95 py-2 text-center text-xs font-medium opacity-0 shadow-sm backdrop-blur transition-all group-hover:translate-y-0 group-hover:opacity-100 md:block">{locale === 'de' ? 'Stück ansehen' : 'View piece'}</span>
+        </Link>
+        {tag && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[10px] font-medium shadow-sm">{tag}</span>}
+        <button type="button" onClick={() => wishlist.toggle(p.id)} aria-pressed={saved} aria-label={saved ? `${locale === 'de' ? 'Entfernen' : 'Remove'} ${name}` : `${locale === 'de' ? 'Speichern' : 'Save'} ${name}`} className={cn('absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm transition-transform hover:scale-105', saved ? 'text-accent' : 'text-foreground')}><Heart className={cn('size-4', saved && 'fill-current')} /></button>
       </div>
-      <div className="flex justify-between gap-3 pt-3 text-[14px]">
-        <span className="font-medium">{productName(p, locale)}</span>
-        <Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} />
-      </div>
-      <p className="text-[13px] text-muted-foreground">{sub}</p>
-      {p.needs_review && <p className="mt-1 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Details noch nicht bestätigt':'Preview piece · details not yet confirmed'}</p>}
-    </Link>
+      <Link to="/product/$id" params={{ id: p.id }} className="block pt-3">
+        <div className="flex items-start justify-between gap-3 text-[14px]"><span className="font-medium leading-snug">{name}</span><Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} /></div>
+        <p className="mt-1 text-[12px] text-muted-foreground">{sub}{p.color ? ` · ${p.color}` : ''}</p>
+        {p.needs_review && <p className="mt-2 text-[11px] text-muted-foreground">{locale === 'de' ? 'Musterstück · Details noch nicht bestätigt' : 'Preview piece · details not yet confirmed'}</p>}
+      </Link>
+    </article>
   );
 }
 
 export function ProductGrid({ products }: { products: Product[] }) {
   const { t } = useI18n();
-  if (!products.length) return <p className="my-8 text-[17px] text-muted-foreground">{t("no_products")}</p>;
-  return (
-    <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] md:gap-x-6 md:gap-y-10">
-      {products.map((p) => <ProductCard key={p.id} p={p} />)}
-    </div>
-  );
+  if (!products.length) return <p className="my-8 text-[17px] text-muted-foreground">{t('no_products')}</p>;
+  return <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] md:gap-x-6 md:gap-y-12">{products.map(product => <ProductCard key={product.id} p={product} />)}</div>;
 }
 
 export function GridSkeleton({ n = 4 }: { n?: number }) {
-  return (
-    <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-6" aria-busy="true">
-      {Array.from({ length: n }).map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[6px] bg-secondary" />)}
-    </div>
-  );
+  return <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-6" aria-busy="true">{Array.from({ length: n }).map((_, index) => <div key={index} className="aspect-[4/5] animate-pulse rounded-[10px] bg-secondary" />)}</div>;
 }
 
 export function LoadError({ onRetry }: { onRetry: () => void }) {
   const { t } = useI18n();
-  return (
-    <div className="my-8">
-      <p className="text-muted-foreground">{t("load_error")}</p>
-      <Button variant="link" onClick={onRetry} className="mt-3 px-0 text-sm underline">{t("retry")}</Button>
-    </div>
-  );
+  return <div className="my-8"><p className="text-muted-foreground">{t('load_error')}</p><Button variant="link" onClick={onRetry} className="mt-3 px-0 text-sm underline">{t('retry')}</Button></div>;
 }
 
-export const btn = "inline-flex h-14 items-center justify-center rounded-full border border-primary bg-primary px-8 text-[15px] font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-45";
-export const btnGhost = "inline-flex h-14 items-center justify-center rounded-full border border-primary px-8 text-[15px] font-medium hover:bg-secondary";
-export const field = "h-14 w-full rounded-[14px] border border-border bg-background px-[18px] text-[15px] outline-none focus:border-foreground";
-export const textLink = "border-b border-foreground pb-0.5 text-[15px]";
+export const btn = 'group inline-flex h-13 items-center justify-center rounded-full border border-primary bg-primary px-7 text-[14px] font-medium text-primary-foreground transition-all hover:gap-3 hover:opacity-90 disabled:opacity-45';
+export const btnGhost = 'inline-flex h-13 items-center justify-center rounded-full border border-primary px-7 text-[14px] font-medium transition-colors hover:bg-secondary';
+export const field = 'h-14 w-full rounded-[10px] border border-border bg-background px-[18px] text-[15px] outline-none focus:border-foreground';
+export const textLink = 'inline-flex items-center gap-2 border-b border-foreground pb-0.5 text-[14px] font-medium';
+export const arrow = <ArrowUpRight className="size-4" aria-hidden="true" />;

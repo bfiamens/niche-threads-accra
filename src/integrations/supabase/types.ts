@@ -23,6 +23,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
@@ -49,6 +50,7 @@ export type Database = {
           id: string
           locale: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
@@ -75,6 +77,7 @@ export type Database = {
           size: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -126,6 +129,7 @@ export type Database = {
           updated_at: string
           zone: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city: string
@@ -172,6 +176,37 @@ export type Database = {
         }
         Relationships: []
       }
+      photo_requests: {
+        Row: {
+          contact: string
+          created_at: string
+          handled: boolean
+          id: string
+          name: string
+          note: string
+          photo_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact: string
+          created_at?: string
+          handled?: boolean
+          id?: string
+          name: string
+          note?: string
+          photo_path: string
+        }
+        Update: {
+          contact?: string
+          created_at?: string
+          handled?: boolean
+          id?: string
+          name?: string
+          note?: string
+          photo_path?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           arrives: string
@@ -201,6 +236,7 @@ export type Database = {
           story_en: string
           style_tags: string[]
         }
+        ComputedFields: never
         Insert: {
           arrives?: string
           category?: string
@@ -265,6 +301,7 @@ export type Database = {
           id: string
           preferred_style: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           id: string
@@ -289,6 +326,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           country: string
@@ -334,9 +372,10 @@ export type Database = {
           momo_name: string
           momo_network: string
           momo_number: string
-          policies: Json
+          policies: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           bank_account_name?: string
@@ -357,7 +396,7 @@ export type Database = {
           momo_name?: string
           momo_network?: string
           momo_number?: string
-          policies?: Json
+          policies?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -380,7 +419,7 @@ export type Database = {
           momo_name?: string
           momo_network?: string
           momo_number?: string
-          policies?: Json
+          policies?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -391,6 +430,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -413,7 +453,7 @@ export type Database = {
         Returns: string
       }
       get_order: { Args: { _token: string }; Returns: Json }
-      get_store_settings: { Args: never; Returns: Json }
+      get_store_settings: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

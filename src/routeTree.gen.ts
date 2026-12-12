@@ -23,6 +23,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as ThriftRouteImport } from './routes/thrift'
 import { Route as TrackRouteImport } from './routes/track'
+import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedOwnerRouteImport } from './routes/_authenticated/owner'
 import { Route as OrderTokenRouteImport } from './routes/order.$token'
@@ -98,6 +99,11 @@ const TrackRoute = TrackRouteImport.update({
   path: '/track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/wishlist': typeof WishlistRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/wishlist': typeof WishlistRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/stories': typeof StoriesRoute
   '/thrift': typeof ThriftRoute
   '/track': typeof TrackRoute
+  '/wishlist': typeof WishlistRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/owner': typeof AuthenticatedOwnerRoute
   '/order/$token': typeof OrderTokenRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/wishlist'
     | '/admin'
     | '/owner'
     | '/order/$token'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/wishlist'
     | '/admin'
     | '/owner'
     | '/order/$token'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/stories'
     | '/thrift'
     | '/track'
+    | '/wishlist'
     | '/_authenticated/admin'
     | '/_authenticated/owner'
     | '/order/$token'
@@ -265,6 +277,7 @@ export interface RootRouteChildren {
   StoriesRoute: typeof StoriesRoute
   ThriftRoute: typeof ThriftRoute
   TrackRoute: typeof TrackRoute
+  WishlistRoute: typeof WishlistRoute
   OrderTokenRoute: typeof OrderTokenRoute
   PoliciesKeyRoute: typeof PoliciesKeyRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -370,6 +383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -436,6 +456,7 @@ const rootRouteChildren: RootRouteChildren = {
   StoriesRoute: StoriesRoute,
   ThriftRoute: ThriftRoute,
   TrackRoute: TrackRoute,
+  WishlistRoute: WishlistRoute,
   OrderTokenRoute: OrderTokenRoute,
   PoliciesKeyRoute: PoliciesKeyRoute,
   ProductIdRoute: ProductIdRoute,

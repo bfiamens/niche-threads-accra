@@ -63,5 +63,12 @@
 ## Redesign review checkpoints
 - [x] Approve the one-product-page preview plan before further redesign work.
 - [x] Complete and verify the product-page preview, then pause for owner review.
-- [ ] Owner review of the product-page preview before authorising the next redesign batch.
-- Subsequent page batches and new features require separate review; do not implement them automatically.
+- [x] Owner authorised a broader visual redesign and shopping features on 12 December 2026.
+
+## Storefront experience refresh
+- [ ] Replace misleading currency text with clear, working language and shopping controls.
+- [ ] Add live product search, persistent wishlist and manual photo-request entry points.
+- [ ] Add optional style-aware shopping music and a small dismissible signup card.
+- [ ] Add an interactive brand treatment and first-visit logo reveal without blocking shopping.
+- [ ] Give the homepage, product cards and owner workspace a cohesive editorial visual system.
+- [ ] Verify search, wishlist persistence, photo requests, music controls and popup behaviour on phone and desktop.
