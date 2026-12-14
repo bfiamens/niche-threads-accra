@@ -6,14 +6,15 @@ export const ownerData=createServerFn({method:'GET'}).middleware([requireSupabas
  const {data:admin,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(error||!admin)throw new Error('Owner access required.');
  const db=context.supabase;
- const [products,orders,items,settings,messages,quotes,subscribers]=await Promise.all([
+ const [products,orders,items,settings,messages,quotes,subscribers,photoRequests]=await Promise.all([
   db.from('products').select('*').order('sort'),db.from('orders').select('*').order('created_at',{ascending:false}),
   db.from('order_items').select('*'),db.from('store_settings').select('*').eq('id',1).single(),
   db.from('contact_messages').select('*').order('created_at',{ascending:false}),db.from('quote_requests').select('*').order('created_at',{ascending:false}),
   db.from('newsletter_subscriptions').select('*').order('created_at',{ascending:false}),
+  db.from('photo_requests').select('*').order('created_at',{ascending:false}).limit(200),
  ]);
- for(const result of [products,orders,items,settings,messages,quotes,subscribers])if(result.error)throw new Error('Could not load owner records.');
- return {products:products.data??[],orders:orders.data??[],items:items.data??[],settings:settings.data,messages:messages.data??[],quotes:quotes.data??[],subscribers:subscribers.data??[]};
+ for(const result of [products,orders,items,settings,messages,quotes,subscribers,photoRequests])if(result.error)throw new Error('Could not load owner records.');
+ return {products:products.data??[],orders:orders.data??[],items:items.data??[],settings:settings.data,messages:messages.data??[],quotes:quotes.data??[],subscribers:subscribers.data??[],photoRequests:photoRequests.data??[]};
 });
 
 const productSchema=z.object({id:z.string().min(1).max(80),name_en:z.string().trim().min(2).max(120),name_de:z.string().max(120),description_en:z.string().max(3000),description_de:z.string().max(3000),price_ghs:z.number().positive().max(100000),compare_at_ghs:z.number().positive().max(100000).nullable(),stock:z.number().int().min(0).max(100000),category:z.enum(['Tops','Bottoms','Shoes','Accessories']),kind:z.enum(['new','thrift']),sizes:z.array(z.string().max(20)).max(30),published:z.boolean(),needs_review:z.boolean(),preorder:z.boolean(),arrives:z.string().max(200),measurements:z.string().max(1000),condition_notes:z.string().max(1000),color:z.string().max(80),grade:z.string().max(80),story_en:z.string().max(5000),story_de:z.string().max(5000),style_tags:z.array(z.enum(['classic','streetwear','athletic','evening'])).max(4),image_url:z.string().max(2000).refine(v=>v.startsWith('/__l5e/assets-v1/')||v.startsWith('https://'),'Use a secure image URL')}).refine(p=>p.compare_at_ghs===null||p.compare_at_ghs>p.price_ghs,'Original price must exceed the current price.');
@@ -41,8 +42,8 @@ export const saveSettings=createServerFn({method:'POST'}).middleware([requireSup
  const {error}=await context.supabase.from('store_settings').update(data).eq('id',1);if(error)throw new Error('Settings could not be saved.');return {ok:true};
 });
 
-export const handleInbox=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(input=>z.object({id:z.string().uuid(),kind:z.enum(['message','quote']),done:z.boolean()}).parse(input)).handler(async({data,context})=>{
+export const handleInbox=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(input=>z.object({id:z.string().uuid(),kind:z.enum(['message','quote','photo']),done:z.boolean()}).parse(input)).handler(async({data,context})=>{
  const {data:admin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!admin)throw new Error('Owner access required.');
- const result=data.kind==='message'?await context.supabase.from('contact_messages').update({handled:data.done}).eq('id',data.id):await context.supabase.from('quote_requests').update({status:data.done?'handled':'new'}).eq('id',data.id);
+ const result=data.kind==='message'?await context.supabase.from('contact_messages').update({handled:data.done}).eq('id',data.id):data.kind==='quote'?await context.supabase.from('quote_requests').update({status:data.done?'handled':'new'}).eq('id',data.id):await context.supabase.from('photo_requests').update({handled:data.done}).eq('id',data.id);
  if(result.error)throw new Error('Could not update this request.');return {ok:true};
 });

@@ -15,6 +15,12 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
+  it('matches the saved-pieces page', () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes('/wishlist');
+    expect(matches.at(-1)?.routeId).toBe('/wishlist');
+  });
+
   it('keeps /admin under the authenticated layout', () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const matches = router.matchRoutes('/admin');

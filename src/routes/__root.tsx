@@ -15,7 +15,11 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider } from "../lib/i18n";
 import { CartProvider } from "../lib/cart";
+import { WishlistProvider } from "../lib/wishlist";
 import { SiteHeader, SiteFooter } from "../components/site";
+import { BrandIntro } from "../components/brand-intro";
+import { ShoppingMusic } from "../components/shopping-music";
+import { SignupCard } from "../components/signup-card";
 import { Toaster } from "../components/ui/sonner";
 import { Newsletter } from "../components/newsletter";
 import { supabase } from '@/integrations/supabase/client';
@@ -144,15 +148,20 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
-        <CartProvider>
-          {!isOwnerWorkspace && <SiteHeader />}
-          <main className="min-h-[60vh]">
-            <Outlet />
-          </main>
-          {!isOwnerWorkspace && <Newsletter />}
-          {!isOwnerWorkspace && <SiteFooter />}
-          <Toaster position="bottom-center" />
-        </CartProvider>
+        <WishlistProvider>
+          <CartProvider>
+            {!isOwnerWorkspace && <BrandIntro />}
+            {!isOwnerWorkspace && <SiteHeader />}
+            <main className="min-h-[60vh]">
+              <Outlet />
+            </main>
+            {!isOwnerWorkspace && <Newsletter />}
+            {!isOwnerWorkspace && <SiteFooter />}
+            {!isOwnerWorkspace && <ShoppingMusic />}
+            {!isOwnerWorkspace && <SignupCard />}
+            <Toaster position="bottom-center" />
+          </CartProvider>
+        </WishlistProvider>
       </I18nProvider>
     </QueryClientProvider>
   );

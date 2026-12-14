@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
+import { recordProductInterest } from "@/lib/music-preference";
 import { checkoutReady, hasBank, hasMomo, money, productName, productsQuery, settingsQuery } from "@/lib/store";
 import { btn, field, LoadError } from "@/components/site";
 import { seo } from "@/lib/seo";
@@ -68,6 +69,7 @@ function Checkout() {
       return;
     }
     const res = data as { token: string };
+    for (const { l, p } of rows) if (p) recordProductInterest(p, 'order', l.qty);
     cart.clear();
     qc.invalidateQueries({ queryKey: ["products"] });
     nav({ to: "/order/$token", params: { token: res.token }, search: { new: true } });

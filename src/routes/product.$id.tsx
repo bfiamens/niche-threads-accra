@@ -1,16 +1,18 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
+import { useWishlist } from "@/lib/wishlist";
+import { recordProductInterest } from "@/lib/music-preference";
 import { productDesc, productName, productQuery, productsQuery } from "@/lib/store";
 import { btn, LoadError } from "@/components/site";
 import { cn } from "@/lib/utils";
 import { LookBuilder } from '@/components/look-builder';
 import { Price } from '@/components/price';
 import { Button } from '@/components/ui/button';
-import { ShoppingBag, ArrowLeft } from 'lucide-react';
+import { ShoppingBag, ArrowLeft, Heart } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const Route = createFileRoute("/product/$id")({
@@ -31,10 +33,12 @@ function ProductPage() {
   const { id } = Route.useParams();
   const { t, locale } = useI18n();
   const cart = useCart();
+  const wishlist = useWishlist();
   const nav = useNavigate();
   const q = useQuery(productQuery(id));
   const collection = useQuery(productsQuery);
   const [size, setSize] = useState<string | null>(null);
+  useEffect(() => { if (q.data) recordProductInterest(q.data, 'view'); }, [q.data]);
 
   if (q.isPending) return <section aria-busy="true" className="wrap grid gap-8 pt-8 md:grid-cols-[1.1fr_1fr] md:gap-16"><div className="aspect-[4/5] animate-pulse rounded-md bg-secondary" /><div className="h-80 animate-pulse rounded-md bg-secondary" /></section>;
   if (q.isError) return <section className="wrap pt-14"><LoadError onRetry={() => q.refetch()} /></section>;
@@ -52,6 +56,7 @@ function ProductPage() {
   function add() {
     if (!p || chosen === null || soldOut) return;
     cart.add({ productId: p.id, size: chosen, qty: 1 });
+    recordProductInterest(p, 'bag');
     toast.success(t("added"), { action: { label: t("bag"), onClick: () => nav({to:'/bag'}) } });
   }
 
@@ -65,7 +70,7 @@ function ProductPage() {
       <div className="min-w-0 md:pt-2">
         <p className="text-xs text-muted-foreground">{p.kind === 'thrift' ? t('tag_thrift') : locale === 'de' ? 'Neu' : 'New'}{p.preorder && <> · {t('tag_preorder')}</>}</p>
         <h1 className="mt-3 break-words text-3xl tracking-normal md:text-4xl lg:text-5xl">{name}</h1>
-        <div className="mt-3 text-xl md:text-2xl"><Price current={Number(p.price_ghs)} original={p.compare_at_ghs===null?null:Number(p.compare_at_ghs)}/></div>
+        <div className="mt-3 flex items-center justify-between gap-4"><div className="text-xl md:text-2xl"><Price current={Number(p.price_ghs)} original={p.compare_at_ghs===null?null:Number(p.compare_at_ghs)}/></div><Button type="button" variant="outline" size="icon" className={cn('rounded-full', wishlist.has(p.id) && 'border-accent text-accent')} onClick={() => { const saving = !wishlist.has(p.id); wishlist.toggle(p.id); if (saving) recordProductInterest(p, 'save'); }} aria-pressed={wishlist.has(p.id)} aria-label={wishlist.has(p.id) ? (locale === 'de' ? 'Aus gespeicherten Stücken entfernen' : 'Remove from saved pieces') : (locale === 'de' ? 'Stück speichern' : 'Save piece')}><Heart className={cn('size-4', wishlist.has(p.id) && 'fill-current')} /></Button></div>
         {p.needs_review&&<p className="mt-3 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Preis und Details noch nicht bestätigt':'Preview piece · price and details not yet confirmed'}</p>}
         {productDesc(p, locale) && <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{productDesc(p, locale)}</p>}
 

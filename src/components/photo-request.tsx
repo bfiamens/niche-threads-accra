@@ -52,9 +52,10 @@ export function PhotoRequest() {
       const path = `incoming/${crypto.randomUUID()}.${extension}`;
       const upload = await supabase.storage.from('photo-requests').upload(path, file, { contentType: file.type, upsert: false });
       if (upload.error) throw upload.error;
-      const inserted = await supabase.from('photo_requests').insert({ ...parsed.data, photo_path: path });
+      const id = crypto.randomUUID();
+      const inserted = await supabase.from('photo_requests').insert({ id, ...parsed.data, photo_path: path });
       if (inserted.error) throw inserted.error;
-      window.localStorage.setItem('niche-photo-request-sent', '1');
+      window.localStorage.setItem('niche-photo-request-sent', id);
       setState('done');
     } catch {
       setState('error');

@@ -13,6 +13,7 @@ type OrderItem = Database['public']['Tables']['order_items']['Row'];
 type Message = Database['public']['Tables']['contact_messages']['Row'];
 type Quote = Database['public']['Tables']['quote_requests']['Row'];
 type Subscriber = Database['public']['Tables']['newsletter_subscriptions']['Row'];
+type PhotoRequest = Database['public']['Tables']['photo_requests']['Row'];
 export type OwnerView = 'overview' | 'orders' | 'products' | 'inbox' | 'settings';
 
 type Props = {
@@ -23,10 +24,11 @@ type Props = {
   messages: Message[];
   quotes: Quote[];
   subscribers: Subscriber[];
+  photoRequests: PhotoRequest[];
   onNavigate: (view: Exclude<OwnerView, 'overview'>) => void;
 };
 
-export function OwnerOverview({ products, orders, items, settings, messages, quotes, subscribers, onNavigate }: Props) {
+export function OwnerOverview({ products, orders, items, settings, messages, quotes, subscribers, photoRequests, onNavigate }: Props) {
   const [range, setRange] = useState<7 | 30>(7);
   const sales = salesSummary(orders);
   const series = useMemo(() => buildSalesSeries(orders, range), [orders, range]);
@@ -34,7 +36,7 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
   const availableUnits = stock.reduce((sum, row) => sum + row.units, 0);
   const maxCategoryStock = Math.max(1, ...stock.map(row => row.units));
   const paidOrderIds = new Set(orders.filter(order => isPaidOrder(order.status)).map(order => order.id));
-  const openEnquiries = messages.filter(message => !message.handled).length + quotes.filter(quote => quote.status === 'new').length;
+  const openEnquiries = messages.filter(message => !message.handled).length + quotes.filter(quote => quote.status === 'new').length + photoRequests.filter(request => !request.handled).length;
   const gaps = settings ? setupGaps(settings, products.filter(product => product.published && product.needs_review).length) : [];
   const bestSellers = products.map(product => ({
     product,
@@ -50,10 +52,10 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
   ] as const;
 
   return <div className="space-y-10">
-    <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-b pb-9 md:grid-cols-4">
-      {primaryStats.map(([label, value]) => <div key={label}>
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="mt-3 text-3xl tabular-nums md:text-4xl">{value}</p>
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+      {primaryStats.map(([label, value]) => <div key={label} className="bg-background p-4 md:p-6">
+        <p className="eyebrow">{label}</p>
+        <p className="mt-4 font-serif text-3xl tabular-nums md:text-5xl">{value}</p>
       </div>)}
     </div>
 
@@ -140,6 +142,7 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
         {!messages.length && <p className="py-5 text-sm text-muted-foreground">No customer messages yet.</p>}
       </div>
       {quotes.some(quote => quote.status === 'new') && <p className="mt-3 text-sm text-muted-foreground">{quotes.filter(quote => quote.status === 'new').length} international quote requests awaiting review.</p>}
+      {photoRequests.some(request => !request.handled) && <p className="mt-2 text-sm font-medium text-accent">{photoRequests.filter(request => !request.handled).length} new photo requests are waiting in the inbox.</p>}
     </section>
 
     <div className="grid gap-12 border-t pt-10 md:grid-cols-2">

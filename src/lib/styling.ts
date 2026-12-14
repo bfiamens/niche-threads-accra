@@ -10,7 +10,7 @@ const WORDS: Record<StyleKey, string[]> = {
 };
 
 // Stock is per product, not per size; exclude pre-orders from ready-to-wear looks.
-export function styleScore(p: Product, style: StyleKey) {
+export function styleScore(p: Pick<Product, 'name_en' | 'style_tags'>, style: StyleKey) {
   if (p.style_tags.length) return p.style_tags.includes(style) ? 10 : 0;
   const name = p.name_en.toLowerCase();
   return WORDS[style].reduce((n, word) => n + (name.includes(word) ? 1 : 0), 0);

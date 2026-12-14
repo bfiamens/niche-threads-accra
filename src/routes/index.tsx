@@ -2,8 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
 import hero from '@/assets/niche-hero.webp.asset.json';
-import { useI18n } from '@/lib/i18n';
-import { CATEGORIES, productName, productsQuery, type TKey } from '@/lib/store';
+import { useI18n, type TKey } from '@/lib/i18n';
+import { CATEGORIES, productName, productsQuery } from '@/lib/store';
 import { arrow, btn, GridSkeleton, LoadError, ProductGrid, textLink } from '@/components/site';
 import { seo } from '@/lib/seo';
 

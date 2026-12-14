@@ -55,7 +55,7 @@ export function SearchPanel() {
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{productName(product, locale)}</p>
                     <p className="mt-1 text-xs capitalize text-muted-foreground">{product.kind === 'thrift' ? (de ? 'Thrift · Einzelstück' : 'Thrift · one of one') : product.category}</p>
-                    <Price current={Number(product.price_ghs)} original={product.compare_at_ghs === null ? null : Number(product.compare_at_ghs)} className="mt-1 text-sm" />
+                    <div className="mt-1 text-sm"><Price current={Number(product.price_ghs)} original={product.compare_at_ghs === null ? null : Number(product.compare_at_ghs)} /></div>
                   </div>
                   <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>

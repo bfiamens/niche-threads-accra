@@ -4,6 +4,7 @@ import { useI18n, type TKey } from '@/lib/i18n';
 import { useCart } from '@/lib/cart';
 import { useWishlist } from '@/lib/wishlist';
 import { productName, type Product } from '@/lib/store';
+import { recordProductInterest } from '@/lib/music-preference';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
@@ -55,7 +56,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center justify-end gap-0.5">
           <SearchPanel />
-          <span className="hidden sm:inline-flex"><PhotoRequest /></span>
+          <PhotoRequest />
           <LangSwitch className="hidden md:inline-flex" />
           <Button asChild variant="ghost" size="icon" className="hidden size-9 sm:inline-flex"><Link to={account.data ? '/account' : '/auth'} aria-label={de ? 'Konto' : 'Account'} title={de ? 'Konto' : 'Account'}><UserRound className="size-[18px]" /></Link></Button>
           <Link to="/wishlist" className="header-action relative" aria-label={`${de ? 'Gespeicherte Stücke' : 'Saved pieces'} (${wishlist.count})`} title={de ? 'Gespeicherte Stücke' : 'Saved pieces'}>
@@ -115,7 +116,7 @@ export function ProductCard({ p }: { p: Product }) {
           <span className="absolute inset-x-3 bottom-3 hidden translate-y-2 rounded-full bg-background/95 py-2 text-center text-xs font-medium opacity-0 shadow-sm backdrop-blur transition-all group-hover:translate-y-0 group-hover:opacity-100 md:block">{locale === 'de' ? 'Stück ansehen' : 'View piece'}</span>
         </Link>
         {tag && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[10px] font-medium shadow-sm">{tag}</span>}
-        <button type="button" onClick={() => wishlist.toggle(p.id)} aria-pressed={saved} aria-label={saved ? `${locale === 'de' ? 'Entfernen' : 'Remove'} ${name}` : `${locale === 'de' ? 'Speichern' : 'Save'} ${name}`} className={cn('absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm transition-transform hover:scale-105', saved ? 'text-accent' : 'text-foreground')}><Heart className={cn('size-4', saved && 'fill-current')} /></button>
+        <button type="button" onClick={() => { wishlist.toggle(p.id); if (!saved) recordProductInterest(p, 'save'); }} aria-pressed={saved} aria-label={saved ? `${locale === 'de' ? 'Entfernen' : 'Remove'} ${name}` : `${locale === 'de' ? 'Speichern' : 'Save'} ${name}`} className={cn('absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm transition-transform hover:scale-105', saved ? 'text-accent' : 'text-foreground')}><Heart className={cn('size-4', saved && 'fill-current')} /></button>
       </div>
       <Link to="/product/$id" params={{ id: p.id }} className="block pt-3">
         <div className="flex items-start justify-between gap-3 text-[14px]"><span className="font-medium leading-snug">{name}</span><Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} /></div>
