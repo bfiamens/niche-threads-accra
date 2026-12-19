@@ -70,5 +70,5 @@
 - [ ] Add live product search, persistent wishlist and manual photo-request entry points.
 - [ ] Add optional shopping music and a small dismissible signup card; include a “For you” mode based on viewed, saved and ordered pieces.
 - [ ] Add an interactive brand treatment and first-visit logo reveal without blocking shopping.
-- [ ] Give the homepage, product cards and owner workspace a cohesive editorial visual system.
-- [ ] Verify search, wishlist persistence, photo requests, music controls and popup behaviour on phone and desktop.
+- [ ] Replace the rejected editorial direction with Claude’s uploaded calmer-look design; preserve the working shopping and owner features.
+- [ ] Verify search, wishlist persistence, photo requests, music controls and popup behaviour on phone and desktop after the visual correction.
