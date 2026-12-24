@@ -22,7 +22,7 @@ export function BrandIntro() {
       <span className="text-center">
         <span className="brand-intro-mark mx-auto mb-5 block size-3 rounded-full bg-accent" />
         <span className="brand-intro-word block font-serif text-7xl italic tracking-[-0.05em] md:text-9xl">Niché</span>
-        <span className="mt-5 block text-[10px] uppercase tracking-[0.32em] text-primary-foreground/70">Kumasi · Ghana</span>
+        
       </span>
     </button>
   );
