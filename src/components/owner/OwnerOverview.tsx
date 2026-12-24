@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import { ArrowRight } from 'lucide-react';
 import type { Database } from '@/integrations/supabase/types';
 import { money, setupGaps, type Product, type Settings } from '@/lib/store';
@@ -33,6 +33,13 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
   const sales = salesSummary(orders);
   const series = useMemo(() => buildSalesSeries(orders, range), [orders, range]);
   const stock = stockByCategory(products);
+  const collectionMix = useMemo(() => {
+    const available = products.filter(product => product.published && !product.preorder);
+    return [
+      { name: 'New', units: available.filter(product => product.kind === 'new').reduce((sum, product) => sum + product.stock, 0) },
+      { name: 'Thrift', units: available.filter(product => product.kind === 'thrift').reduce((sum, product) => sum + product.stock, 0) },
+    ].filter(row => row.units > 0);
+  }, [products]);
   const availableUnits = stock.reduce((sum, row) => sum + row.units, 0);
   const maxCategoryStock = Math.max(1, ...stock.map(row => row.units));
   const paidOrderIds = new Set(orders.filter(order => isPaidOrder(order.status)).map(order => order.id));
@@ -84,7 +91,7 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
           <div>
             <p className="eyebrow">Store performance</p>
             <h2 id="sales-chart-heading" className="mt-2 text-2xl">Sales over time</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Paid orders only · delivery fees excluded</p>
+            <p className="mt-2 text-sm text-muted-foreground">Paid orders · grouped by order date · delivery fees excluded</p>
           </div>
           <div className="flex rounded-md border p-1" aria-label="Sales chart period">
             {([7, 30] as const).map(days => <Button key={days} size="sm" variant={range === days ? 'default' : 'ghost'} onClick={() => setRange(days)} aria-pressed={range === days}>{days} days</Button>)}
@@ -111,7 +118,36 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
         <p className="eyebrow">Current inventory</p>
         <h2 id="stock-chart-heading" className="mt-2 text-2xl">Stock by category</h2>
         <p className="mt-2 text-sm text-muted-foreground">Published, ready-to-wear pieces</p>
-        <div className="mt-8 space-y-6">
+        <div className="mt-6 flex items-center gap-4 border-b border-border pb-6">
+          <div className="relative h-36 w-36 shrink-0" role="img" aria-label={`Available stock mix: ${collectionMix.map(row => `${row.name} ${row.units}`).join(', ') || 'no stock'}`}>
+            {collectionMix.length ? <>
+              <ChartContainer config={{ new: { label: 'New', color: 'var(--foreground)' }, thrift: { label: 'Thrift', color: 'var(--muted-foreground)' } }} className="h-full w-full">
+                <PieChart>
+                  <Pie data={collectionMix} dataKey="units" nameKey="name" innerRadius={43} outerRadius={61} paddingAngle={3} stroke="none">
+                    {collectionMix.map(row => <Cell key={row.name} fill={row.name === 'New' ? 'var(--foreground)' : 'var(--muted-foreground)'} />)}
+                  </Pie>
+                  <ChartTooltip content={<ChartTooltipContent />} />
+                </PieChart>
+              </ChartContainer>
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-serif text-2xl tabular-nums">{availableUnits}</span>
+                <span className="eyebrow !text-[8px]">Units</span>
+              </div>
+            </> : <div className="flex h-full items-center justify-center rounded-full border border-dashed text-xs text-muted-foreground">No stock yet</div>}
+          </div>
+          <div className="min-w-0 space-y-3 text-sm">
+            <p className="eyebrow">Collection mix</p>
+            {(['New', 'Thrift'] as const).map(name => {
+              const row = collectionMix.find(item => item.name === name);
+              return <div key={name} className="flex items-center gap-2">
+                <span className={`h-2 w-2 rounded-full ${name === 'New' ? 'bg-foreground' : 'bg-muted-foreground'}`} />
+                <span>{name}</span>
+                <span className="ml-auto tabular-nums text-muted-foreground">{row?.units ?? 0}</span>
+              </div>;
+            })}
+          </div>
+        </div>
+        <div className="mt-6 space-y-5">
           {stock.map(row => <div key={row.category}>
             <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
               <span>{row.category}</span>
@@ -122,7 +158,7 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
             </div>
           </div>)}
         </div>
-        <p className="mt-7 text-xs leading-relaxed text-muted-foreground">Pre-order capacity and hidden products are kept out of this available-stock total.</p>
+        <p className="mt-6 text-xs leading-relaxed text-muted-foreground">Ready-to-wear stock only. Hidden products and pre-order capacity are excluded.</p>
       </section>
     </div>
 
