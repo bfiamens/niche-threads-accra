@@ -14,7 +14,7 @@ type Message = Database['public']['Tables']['contact_messages']['Row'];
 type Quote = Database['public']['Tables']['quote_requests']['Row'];
 type Subscriber = Database['public']['Tables']['newsletter_subscriptions']['Row'];
 type PhotoRequest = Database['public']['Tables']['photo_requests']['Row'];
-export type OwnerView = 'overview' | 'orders' | 'products' | 'inbox' | 'settings';
+export type OwnerView = 'overview' | 'analytics' | 'finance' | 'orders' | 'products' | 'inbox' | 'settings';
 
 type Props = {
   products: Product[];
