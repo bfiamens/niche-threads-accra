@@ -59,14 +59,14 @@ export function OwnerOverview({ products, orders, items, settings, messages, quo
   ] as const;
 
   return <div className="space-y-10">
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
-      {primaryStats.map(([label, value]) => <div key={label} className="bg-background p-4 md:p-6">
+    <div className="owner-kpi-grid grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+      {primaryStats.map(([label, value]) => <div key={label} className="owner-kpi bg-background p-4 md:p-6">
         <p className="eyebrow">{label}</p>
-        <p className="mt-4 font-serif text-3xl tabular-nums md:text-5xl">{value}</p>
+        <p className="owner-kpi-value mt-4 font-serif text-3xl tabular-nums md:text-5xl">{value}</p>
       </div>)}
     </div>
 
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
+    <div className="owner-quick-grid grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
       <Button variant="ghost" onClick={() => onNavigate('orders')} className="block h-auto whitespace-normal rounded-none bg-background p-4 text-left">
         <span className="block text-xs text-muted-foreground">Awaiting payment</span>
         <span className="mt-2 block text-2xl tabular-nums">{sales.pending}</span>
