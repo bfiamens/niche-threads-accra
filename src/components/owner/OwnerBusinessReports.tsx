@@ -43,9 +43,10 @@ export function OwnerAnalytics({ orders, items, products }: { orders: Order[]; i
     return { months, categories, statuses };
   }, [orders, items, products]);
 
-  const paidOrders = orders.filter(paid);
+  const paidOrders = orders.filter(paid).sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
   const totalSales = paidOrders.reduce((sum, order) => sum + Number(order.subtotal), 0);
-  const paidUnits = items.filter(item => paidOrders.some(order => order.id === item.order_id)).reduce((sum, item) => sum + item.qty, 0);
+  const paidOrderIds = new Set(paidOrders.map(order => order.id));
+  const paidUnits = items.filter(item => paidOrderIds.has(item.order_id)).reduce((sum, item) => sum + item.qty, 0);
   const maxCategory = Math.max(1, ...data.categories.map(row => row.units));
 
   return <div className="space-y-10">
