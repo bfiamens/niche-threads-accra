@@ -96,22 +96,26 @@ export function ProductCard({ p }: { p: Product }) {
   const tag = p.stock <= 0 ? t("tag_sold") : p.preorder ? t("tag_preorder") : p.kind !== "thrift" && p.stock <= 2 ? t("tag_low") : null;
   const sub = p.kind === "thrift" ? t("tag_thrift") : locale === "de" ? "Neu" : "New";
   return (
-    <Link to="/product/$id" params={{ id: p.id }} className="group block">
+    <article className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-secondary">
-        {!broken && p.image_url ? (
-          <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
-            className={cn("h-full w-full object-contain p-[10%] drop-shadow-[0_6px_8px_rgb(0_0_0/0.18)] transition-transform group-hover:scale-[1.03]", p.stock <= 0 && "opacity-50")} />
-        ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
-        {tag && <span className="absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}
-        <button type="button" onClick={(event) => { event.preventDefault(); event.stopPropagation(); wishlist.toggle(p.id); }} aria-pressed={saved} aria-label={saved ? `Remove ${productName(p, locale)} from saved pieces` : `Save ${productName(p, locale)}`} className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm"><Heart className={cn("size-4", saved && "fill-current text-accent")} /></button>
+        <Link to="/product/$id" params={{ id: p.id }} aria-label={productName(p, locale)} className="block h-full w-full">
+          {!broken && p.image_url ? (
+            <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
+              className={cn("h-full w-full object-contain p-[10%] drop-shadow-[0_6px_8px_rgb(0_0_0/0.18)] transition-transform group-hover:scale-[1.03]", p.stock <= 0 && "opacity-50")} />
+          ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
+        </Link>
+        {tag && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}
+        <button type="button" onClick={() => wishlist.toggle(p.id)} aria-pressed={saved} aria-label={saved ? `Remove ${productName(p, locale)} from saved pieces` : `Save ${productName(p, locale)}`} className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Heart className={cn("size-4", saved && "fill-current text-accent")} /></button>
       </div>
-      <div className="flex justify-between gap-3 pt-3 text-[14px]">
-        <span className="font-medium">{productName(p, locale)}</span>
-        <Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} />
-      </div>
-      <p className="text-[13px] text-muted-foreground">{sub}</p>
-      {p.needs_review && <p className="mt-1 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Details noch nicht bestätigt':'Preview piece · details not yet confirmed'}</p>}
-    </Link>
+      <Link to="/product/$id" params={{ id: p.id }} className="block">
+        <div className="flex justify-between gap-3 pt-3 text-[14px]">
+          <span className="font-medium">{productName(p, locale)}</span>
+          <Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} />
+        </div>
+        <p className="text-[13px] text-muted-foreground">{sub}</p>
+        {p.needs_review && <p className="mt-1 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Details noch nicht bestätigt':'Preview piece · details not yet confirmed'}</p>}
+      </Link>
+    </article>
   );
 }
 

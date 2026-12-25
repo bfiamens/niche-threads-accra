@@ -36,7 +36,12 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) window.localStorage.setItem(KEY, JSON.stringify(ids));
+    if (!ready) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(ids));
+    } catch {
+      // Storage may be disabled or full; saved pieces still work for this session.
+    }
   }, [ids, ready]);
 
   const value = useMemo<WishlistContextValue>(() => ({
