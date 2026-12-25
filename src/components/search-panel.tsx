@@ -19,7 +19,7 @@ export function SearchPanel() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button type="button" className="header-action" aria-label={de ? 'Produkte suchen' : 'Search products'} title={de ? 'Suchen' : 'Search'}>
+        <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={de ? 'Produkte suchen' : 'Search products'} title={de ? 'Suchen' : 'Search'}>
           <Search className="size-[18px]" />
           <span className="hidden xl:inline">{de ? 'Suchen' : 'Search'}</span>
         </button>
