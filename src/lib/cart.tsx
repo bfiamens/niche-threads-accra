@@ -27,7 +27,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch { /* ignore broken storage */ }
     setReady(true);
   }, []);
-  useEffect(() => { if (ready) window.localStorage.setItem(KEY, JSON.stringify(lines)); }, [lines, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(lines));
+    } catch {
+      // Keep the in-memory bag usable when browser storage is blocked or full.
+    }
+  }, [lines, ready]);
 
   const same = (a: CartLine, id: string, size: string) => a.productId === id && a.size === size;
   const value: CartCtx = {
