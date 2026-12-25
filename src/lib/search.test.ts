@@ -3,7 +3,7 @@ import { searchProducts } from './search';
 import type { Product } from './store';
 
 function product(overrides: Partial<Product> = {}): Product {
-  return {
+  const base = {
     id: 'linen-shirt',
     name_en: 'Linen Shirt',
     name_de: 'Leinenhemd',
@@ -15,6 +15,7 @@ function product(overrides: Partial<Product> = {}): Product {
     style_tags: ['minimal', 'summer'],
     sort: 1,
   } as Product;
+  return { ...base, ...overrides } as Product;
 }
 
 describe('searchProducts', () => {
