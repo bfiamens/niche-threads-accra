@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { searchProducts } from './search';
+import { normalizeSearchText, searchProducts } from './search';
 import type { Product } from './store';
 
 function product(overrides: Partial<Product> = {}): Product {
@@ -17,6 +17,13 @@ function product(overrides: Partial<Product> = {}): Product {
   } as Product;
   return { ...base, ...overrides } as Product;
 }
+
+describe('normalizeSearchText', () => {
+  it('matches accented and unaccented spellings', () => {
+    expect(normalizeSearchText('Niché')).toBe('niche');
+    expect(normalizeSearchText('größer')).toBe('grosser');
+  });
+});
 
 describe('searchProducts', () => {
   it('returns all products for an empty query', () => {
@@ -36,5 +43,11 @@ describe('searchProducts', () => {
     const descriptionMatch = product({ id: 'description', name_en: 'Summer Top', description_en: 'Cream linen shirt' });
     expect(searchProducts([descriptionMatch, nameMatch], 'cream', 'en')[0]).toBe(nameMatch);
     expect(searchProducts([product()], 'leinenhemd', 'de')).toHaveLength(1);
+  });
+
+  it('finds the brand name with or without its accent', () => {
+    const nichePiece = product({ id: 'niche', name_en: 'Niché Essential' });
+    expect(searchProducts([nichePiece], 'Niche', 'en')).toEqual([nichePiece]);
+    expect(searchProducts([nichePiece], 'Niché', 'en')).toEqual([nichePiece]);
   });
 });

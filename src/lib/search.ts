@@ -1,14 +1,23 @@
 import type { Locale } from '@/lib/i18n';
 import { productName, type Product } from '@/lib/store';
 
+/** Make search forgiving of accents and common German spelling alternatives. */
+export function normalizeSearchText(value: string) {
+  return value
+    .toLocaleLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ß/g, 'ss');
+}
+
 export function searchProducts(products: Product[], query: string, locale: Locale) {
-  const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
   if (!terms.length) return products;
 
   return products
     .map(product => {
-      const name = productName(product, locale).toLocaleLowerCase();
-      const haystack = [
+      const name = normalizeSearchText(productName(product, locale));
+      const haystack = normalizeSearchText([
         product.name_en,
         product.name_de,
         product.description_en,
@@ -17,7 +26,7 @@ export function searchProducts(products: Product[], query: string, locale: Local
         product.color,
         product.kind,
         ...product.style_tags,
-      ].join(' ').toLocaleLowerCase();
+      ].join(' '));
       if (!terms.every(term => haystack.includes(term))) return null;
       const score = terms.reduce((total, term) => total + (name.startsWith(term) ? 4 : name.includes(term) ? 2 : 1), 0);
       return { product, score };
