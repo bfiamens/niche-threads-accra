@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider } from "../lib/i18n";
 import { CartProvider } from "../lib/cart";
+import { WishlistProvider } from "../lib/wishlist";
 import { SiteHeader, SiteFooter } from "../components/site";
 import { Toaster } from "../components/ui/sonner";
 import { Newsletter } from "../components/newsletter";
@@ -144,6 +145,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
+        <WishlistProvider>
         <CartProvider>
           {!isOwnerWorkspace && <SiteHeader />}
           <main className="min-h-[60vh]">
@@ -153,6 +155,7 @@ function RootComponent() {
           {!isOwnerWorkspace && <SiteFooter />}
           <Toaster position="bottom-center" />
         </CartProvider>
+        </WishlistProvider>
       </I18nProvider>
     </QueryClientProvider>
   );

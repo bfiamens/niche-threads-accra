@@ -9,6 +9,9 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { UserRound, ShoppingBag, ArrowLeft } from 'lucide-react';
 import { Price } from '@/components/price';
+import { SearchPanel } from '@/components/search-panel';
+import { useWishlist } from '@/lib/wishlist';
+import { Heart } from 'lucide-react';
 
 export function LangSwitch({ className }: { className?: string }) {
   const { locale, setLocale, t } = useI18n();
@@ -27,6 +30,7 @@ export function LangSwitch({ className }: { className?: string }) {
 export function SiteHeader() {
   const { t, locale } = useI18n();
   const { count } = useCart();
+  const wishlist = useWishlist();
   const account = useQuery({ queryKey: ['session-identity'], queryFn: async () => (await supabase.auth.getUser()).data.user });
   const router = useRouter(); const path = useLocation({ select: (l) => l.pathname });
   const de = locale === 'de';
@@ -44,6 +48,8 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2 text-[14px]">
+          <SearchPanel />
+          <Link to="/wishlist" className="inline-flex items-center gap-1" aria-label={`Saved pieces (${wishlist.count})`} title="Saved pieces"><Heart className="size-4" />{wishlist.count > 0 && <span className="text-xs">{wishlist.count}</span>}</Link>
           <span className="hidden text-muted-foreground lg:inline">GH · GHS</span>
           <LangSwitch className="hidden sm:flex" />
           <Button asChild variant="ghost" size="icon"><Link to={account.data ? '/account' : '/auth'} aria-label={de?'Konto':'Account'} title={de?'Konto':'Account'}><UserRound/></Link></Button>
@@ -85,6 +91,8 @@ export function SiteFooter() {
 export function ProductCard({ p }: { p: Product }) {
   const { t, locale } = useI18n();
   const [broken, setBroken] = useState(false);
+  const wishlist = useWishlist();
+  const saved = wishlist.has(p.id);
   const tag = p.stock <= 0 ? t("tag_sold") : p.preorder ? t("tag_preorder") : p.kind !== "thrift" && p.stock <= 2 ? t("tag_low") : null;
   const sub = p.kind === "thrift" ? t("tag_thrift") : locale === "de" ? "Neu" : "New";
   return (
@@ -95,6 +103,7 @@ export function ProductCard({ p }: { p: Product }) {
             className={cn("h-full w-full object-contain p-[10%] drop-shadow-[0_6px_8px_rgb(0_0_0/0.18)] transition-transform group-hover:scale-[1.03]", p.stock <= 0 && "opacity-50")} />
         ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
         {tag && <span className="absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}
+        <button type="button" onClick={(event) => { event.preventDefault(); event.stopPropagation(); wishlist.toggle(p.id); }} aria-pressed={saved} aria-label={saved ? `Remove ${productName(p, locale)} from saved pieces` : `Save ${productName(p, locale)}`} className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm"><Heart className={cn("size-4", saved && "fill-current text-accent")} /></button>
       </div>
       <div className="flex justify-between gap-3 pt-3 text-[14px]">
         <span className="font-medium">{productName(p, locale)}</span>
