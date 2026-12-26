@@ -7,7 +7,7 @@ import { btn, GridSkeleton, LoadError, ProductGrid, textLink } from "@/component
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("Niché — Fashion, chosen with care", "New fashion picked with care, plus a Thrift corner of one-of-one finds. Delivered across Ghana; pay with Mobile Money or bank transfer."),
+  head: () => seo("Niché — Fashion, chosen with care", "Discover considered fashion and one-of-one finds in the Niché Thrift Archive. Explore the collection, stories and selected pieces."),
   component: Home,
 });
 
