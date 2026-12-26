@@ -89,8 +89,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Niché — Fashion from Kumasi, delivered across Ghana" },
-      { name: "description", content: "Niché is a fashion shop from Kumasi with a Thrift corner. Pay in cedis with Mobile Money or bank transfer." },
+      { title: "Niché — Fashion, chosen with care" },
+      { name: "description", content: "Discover considered fashion and one-of-one finds at Niché. Explore the collection and the Thrift Archive." },
       { property: "og:title", content: "Niché" },
       { property: "og:description", content: "Fashion, chosen with care. Delivered across Ghana." },
       { property: "og:type", content: "website" },
