@@ -24,11 +24,11 @@ function Home() {
   const [lead, ...rest] = stories;
   return (
     <>
-      <section className="relative isolate min-h-[680px] overflow-hidden bg-[#292724] pt-28 text-white md:min-h-[760px] md:pt-32">
-        <div className="wrap relative z-10 grid min-h-[540px] items-end pb-16 md:min-h-[620px] md:grid-cols-[1fr_0.8fr] md:items-center md:pb-20">
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-[#292724] pt-28 text-white md:min-h-[760px] md:pt-32">
+        <div className="wrap relative z-10 grid min-h-[500px] items-end pb-14 md:min-h-[620px] md:grid-cols-[1fr_0.8fr] md:items-center md:pb-20">
         <div className="max-w-[620px]">
-          <p className="eyebrow mb-5">{t("hero_eyebrow")}</p>
-          <h1 className="whitespace-pre-line text-5xl md:text-7xl">{t("hero_title")}</h1>
+          <p className="eyebrow mb-5 !text-white/70">{t("hero_eyebrow")}</p>
+          <h1 className="whitespace-pre-line font-serif text-[clamp(2.75rem,7vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.045em]">{t("hero_title")}</h1>
           <p className="mt-6 max-w-[420px] text-white/75">{t("hero_lead")}</p>
           <div className="mt-8 flex flex-wrap items-center gap-7">
             <Link to="/shop" className={btn}>{t("shop_now")}</Link>
@@ -43,12 +43,12 @@ function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-20 md:pt-28">
+      <section className="wrap pt-16 md:pt-28">
         <div className="flex items-baseline justify-between gap-4"><h2 className="text-3xl md:text-4xl">{t("new_in")}</h2><Link to="/shop" search={{ show: "new" }} className={textLink}>{t("view_all")}</Link></div>
         {q.isPending ? <GridSkeleton /> : q.isError ? <LoadError onRetry={() => q.refetch()} /> : <ProductGrid products={fresh} />}
       </section>
 
-      <section className="mt-24 bg-secondary py-20">
+      <section className="mt-20 bg-secondary py-16 md:mt-28 md:py-24">
         <div className="wrap grid items-center gap-12 md:grid-cols-2">
           <div>
             <p className="eyebrow mb-4">{de ? "Outfit-Baukasten" : "Outfit builder"}</p>
@@ -60,7 +60,7 @@ function Home() {
             <div className="grid grid-cols-3 gap-3">
               {look.map((p) => (
                 <Link key={p.id} to="/product/$id" params={{ id: p.id }} className="group">
-                  <div className="aspect-[3/4] overflow-hidden rounded-[6px] bg-background"><img src={p.image_url} alt="" className="h-full w-full object-contain p-[12%] transition-transform group-hover:scale-[1.03]" /></div>
+                  <div className="aspect-[3/4] overflow-hidden bg-background"><img src={p.image_url} alt="" className="h-full w-full object-contain p-[12%] transition-transform group-hover:scale-[1.03]" /></div>
                   <p className="mt-2 text-[13px]">{productName(p, locale)}</p>
                 </Link>
               ))}
@@ -70,11 +70,11 @@ function Home() {
       </section>
 
       {lead && (
-        <section className="wrap pt-24">
+        <section className="wrap pt-20 md:pt-28">
           <p className="eyebrow">{de ? "Das Niché-Journal" : "The Niché journal"}</p>
           <div className="mt-2 flex items-end justify-between border-b border-foreground pb-3"><h2 className="font-serif text-5xl font-normal tracking-normal">Journal</h2><Link to="/stories" className={textLink}>{de ? "Alle Geschichten" : "All stories"}</Link></div>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <Link to="/product/$id" params={{ id: lead.id }} className="relative block aspect-[4/3] overflow-hidden rounded-[6px] bg-secondary">
+            <Link to="/product/$id" params={{ id: lead.id }} className="relative block aspect-[4/3] overflow-hidden bg-secondary">
               <img src={lead.image_url} alt="" className="h-full w-full object-contain p-[12%]" />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/80 to-transparent p-6 pt-16 font-serif text-3xl text-primary-foreground">{productName(lead, locale)}</span>
             </Link>
@@ -91,7 +91,7 @@ function Home() {
       )}
 
       {thrift.length > 0 && (
-        <section className="wrap pt-24">
+        <section className="wrap pt-20 md:pt-28">
           <div className="flex items-baseline justify-between gap-4">
             <div><h2 className="text-3xl md:text-4xl">{t("thrift_band_title")}</h2><p className="mt-3 max-w-xl text-muted-foreground">{t("thrift_band_text")}</p></div>
             <Link to="/thrift" className={textLink}>{t("view_all")}</Link>

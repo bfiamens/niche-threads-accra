@@ -46,17 +46,17 @@ export function SiteHeader() {
   const nav: [string, string][] = [["/shop", t("nav_shop")], ["/thrift", t("nav_thrift")], ["/outfits", "Outfits"], ["/stories", de ? "Journal" : "Journal"], ["/help", t("nav_help")]];
   return (
     <header className={cn("print:hidden z-30 transition-[background-color,border-color,box-shadow] duration-300", isHome ? "fixed inset-x-0 top-0" : "sticky top-0", isHome && !scrolled ? "border-b border-transparent bg-transparent text-white" : "border-b border-border/70 bg-background/95 text-foreground shadow-[0_2px_18px_rgb(0_0_0/0.035)] backdrop-blur-xl")}>
-      <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-2 py-4 md:h-[76px] md:py-0">
+      <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-3 py-3 md:gap-x-6 md:gap-y-2 md:h-[76px] md:py-0">
         <div className="flex items-center gap-1">
           {path !== "/" && <Button variant="ghost" size="icon" type="button" className="-ml-2" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: "/" }))} aria-label={de?'Zurück':'Back'} title={de?'Zurück':'Back'}><ArrowLeft/></Button>}
-          <Link to="/" className="font-serif text-[34px] leading-none tracking-[-0.055em]">Niché</Link>
+          <Link to="/" className="font-serif text-[30px] leading-none tracking-[-0.055em] md:text-[34px]">Niché</Link>
         </div>
-        <nav className="order-3 col-span-3 flex gap-7 overflow-x-auto text-[13px] tracking-[0.025em] md:order-none md:col-span-1 md:justify-center">
+        <nav className="order-3 col-span-3 flex gap-6 overflow-x-auto pb-1 text-[12px] tracking-[0.025em] md:gap-7 md:pb-0 md:text-[13px] md:order-none md:col-span-1 md:justify-center">
           {nav.map(([to, label]) => (
             <Link key={to} to={to} className={cn("whitespace-nowrap transition-colors", isHome && !scrolled ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground", path === to && (isHome && !scrolled ? "!text-white" : "!text-foreground"))} >{label}</Link>
           ))}
         </nav>
-        <div className="flex items-center justify-end gap-2 text-[14px]">
+        <div className="flex items-center justify-end gap-1.5 text-[13px] sm:gap-2 sm:text-[14px]">
           <SearchPanel />
           <Link to="/wishlist" className="inline-flex items-center gap-1" aria-label={de ? `Gespeicherte Stücke (${wishlist.count})` : `Saved pieces (${wishlist.count})`} title={de ? "Gespeicherte Stücke" : "Saved pieces"}><Heart className="size-4" />{wishlist.count > 0 && <span className="text-xs">{wishlist.count}</span>}</Link>
           <span className="hidden text-muted-foreground lg:inline">GH · GHS</span>
