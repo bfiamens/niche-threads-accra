@@ -110,7 +110,7 @@ export function ProductCard({ p }: { p: Product }) {
         <Link to="/product/$id" params={{ id: p.id }} aria-label={productName(p, locale)} className="block h-full w-full">
           {!broken && p.image_url ? (
             <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
-              className={cn("h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]", p.stock <= 0 && "opacity-50")} />
+              className={cn("h-full w-full object-contain p-[6%] transition-transform duration-700 ease-out group-hover:scale-[1.025]", p.stock <= 0 && "opacity-50")} />
           ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
         </Link>
         {tag && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}
