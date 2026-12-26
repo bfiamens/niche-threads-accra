@@ -1,5 +1,5 @@
 import { Link, useRouter, useLocation } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n, type TKey } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
 import { money, productName, type Product } from "@/lib/store";
@@ -34,17 +34,26 @@ export function SiteHeader() {
   const account = useQuery({ queryKey: ['session-identity'], queryFn: async () => (await supabase.auth.getUser()).data.user });
   const router = useRouter(); const path = useLocation({ select: (l) => l.pathname });
   const de = locale === 'de';
+  const isHome = path === "/";
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [isHome]);
   const nav: [string, string][] = [["/shop", t("nav_shop")], ["/thrift", t("nav_thrift")], ["/outfits", "Outfits"], ["/stories", de ? "Journal" : "Journal"], ["/help", t("nav_help")]];
   return (
-    <header className="print:hidden sticky top-0 z-20 bg-background/95 backdrop-blur">
+    <header className={cn("print:hidden z-30 transition-[background-color,border-color,box-shadow] duration-300", isHome ? "fixed inset-x-0 top-0" : "sticky top-0", isHome && !scrolled ? "border-b border-transparent bg-transparent text-white" : "border-b border-border/70 bg-background/95 text-foreground shadow-[0_2px_18px_rgb(0_0_0/0.035)] backdrop-blur-xl")}>
       <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-2 py-4 md:h-[76px] md:py-0">
         <div className="flex items-center gap-1">
           {path !== "/" && <Button variant="ghost" size="icon" type="button" className="-ml-2" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: "/" }))} aria-label={de?'Zurück':'Back'} title={de?'Zurück':'Back'}><ArrowLeft/></Button>}
-          <Link to="/" className="font-serif text-[30px] leading-none">Niché</Link>
+          <Link to="/" className="font-serif text-[34px] leading-none tracking-[-0.055em]">Niché</Link>
         </div>
-        <nav className="order-3 col-span-3 flex gap-7 overflow-x-auto text-[14px] md:order-none md:col-span-1 md:justify-center">
+        <nav className="order-3 col-span-3 flex gap-7 overflow-x-auto text-[13px] tracking-[0.025em] md:order-none md:col-span-1 md:justify-center">
           {nav.map(([to, label]) => (
-            <Link key={to} to={to} className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "!text-foreground" }}>{label}</Link>
+            <Link key={to} to={to} className={cn("whitespace-nowrap transition-colors", isHome && !scrolled ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground") } activeProps={{ className: "!text-foreground" }}>{label}</Link>
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2 text-[14px]">
@@ -97,11 +106,11 @@ export function ProductCard({ p }: { p: Product }) {
   const sub = p.kind === "thrift" ? t("tag_thrift") : locale === "de" ? "Neu" : "New";
   return (
     <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-secondary">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#f1f0ed]">
         <Link to="/product/$id" params={{ id: p.id }} aria-label={productName(p, locale)} className="block h-full w-full">
           {!broken && p.image_url ? (
             <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
-              className={cn("h-full w-full object-contain p-[10%] drop-shadow-[0_6px_8px_rgb(0_0_0/0.18)] transition-transform group-hover:scale-[1.03]", p.stock <= 0 && "opacity-50")} />
+              className={cn("h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]", p.stock <= 0 && "opacity-50")} />
           ) : <div className="flex h-full items-center justify-center font-serif text-2xl text-muted-foreground">Niché</div>}
         </Link>
         {tag && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium">{tag}</span>}

@@ -24,8 +24,8 @@ function Home() {
   const [lead, ...rest] = stories;
   return (
     <>
-      <section className="wrap grid items-center gap-10 pt-8 md:grid-cols-2 md:gap-16 md:pt-12">
-        <div className="order-2 md:order-1">
+      <section className="relative isolate min-h-[680px] overflow-hidden bg-[#292724] pt-28 text-white md:min-h-[760px] md:pt-32">
+        <div className="wrap relative z-10 grid min-h-[540px] items-end pb-16 md:min-h-[620px] md:grid-cols-[1fr_0.8fr] md:items-center md:pb-20">\n        <div className="max-w-[620px]">
           <p className="eyebrow mb-5">{t("hero_eyebrow")}</p>
           <h1 className="whitespace-pre-line text-5xl md:text-7xl">{t("hero_title")}</h1>
           <p className="mt-6 max-w-[420px] text-muted-foreground">{t("hero_lead")}</p>
@@ -34,8 +34,8 @@ function Home() {
             <Link to="/thrift" className={textLink}>{t("visit_thrift")}</Link>
           </div>
         </div>
-        <div className="order-1 aspect-[4/5] overflow-hidden rounded-[8px] bg-secondary md:order-2 md:aspect-[5/5]">
-          <img src={hero.url} alt="Niché collection" className="h-full w-full object-cover object-[center_20%]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-75 md:opacity-90">
+          <img src={hero.url} alt="Niché campaign" className="h-full w-full object-cover object-[center_35%]" />\n          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-black/5" />\n          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
         </div>
       </section>
 
