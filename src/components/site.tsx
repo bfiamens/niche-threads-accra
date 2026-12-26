@@ -106,7 +106,7 @@ export function ProductCard({ p }: { p: Product }) {
   const sub = p.kind === "thrift" ? t("tag_thrift") : locale === "de" ? "Neu" : "New";
   return (
     <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#f1f0ed]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#f5f4f1]">
         <Link to="/product/$id" params={{ id: p.id }} aria-label={productName(p, locale)} className="block h-full w-full">
           {!broken && p.image_url ? (
             <img src={p.image_url} alt={productName(p, locale)} loading="lazy" onError={() => setBroken(true)}
@@ -117,11 +117,11 @@ export function ProductCard({ p }: { p: Product }) {
         <button type="button" onClick={() => wishlist.toggle(p.id)} aria-pressed={saved} aria-label={saved ? (locale === "de" ? `${productName(p, locale)} aus gespeicherten Stücken entfernen` : `Remove ${productName(p, locale)} from saved pieces`) : (locale === "de" ? `${productName(p, locale)} speichern` : `Save ${productName(p, locale)}`)} className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/95 shadow-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Heart className={cn("size-4", saved && "fill-current text-accent")} /></button>
       </div>
       <Link to="/product/$id" params={{ id: p.id }} className="block">
-        <div className="flex justify-between gap-3 pt-3 text-[14px]">
-          <span className="font-medium">{productName(p, locale)}</span>
+        <div className="flex items-baseline justify-between gap-3 pt-3 text-[13px] tracking-[0.005em] md:text-[14px]">
+          <span className="min-w-0 font-medium leading-snug">{productName(p, locale)}</span>
           <Price current={Number(p.price_ghs)} original={p.compare_at_ghs === null ? null : Number(p.compare_at_ghs)} />
         </div>
-        <p className="text-[13px] text-muted-foreground">{sub}</p>
+        <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-muted-foreground">{sub}</p>
         {p.needs_review && <p className="mt-1 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Details noch nicht bestätigt':'Preview piece · details not yet confirmed'}</p>}
       </Link>
     </article>
