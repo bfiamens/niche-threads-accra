@@ -53,7 +53,7 @@ export function SiteHeader() {
         </div>
         <nav className="order-3 col-span-3 flex gap-7 overflow-x-auto text-[13px] tracking-[0.025em] md:order-none md:col-span-1 md:justify-center">
           {nav.map(([to, label]) => (
-            <Link key={to} to={to} className={cn("whitespace-nowrap transition-colors", isHome && !scrolled ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground") } activeProps={{ className: "!text-foreground" }}>{label}</Link>
+            <Link key={to} to={to} className={cn("whitespace-nowrap transition-colors", isHome && !scrolled ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground", path === to && (isHome && !scrolled ? "!text-white" : "!text-foreground"))} >{label}</Link>
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2 text-[14px]">

@@ -58,13 +58,13 @@ function ProductPage() {
   return (
     <><section className="wrap pb-10 pt-5 md:pb-16 md:pt-8">
       <Link to={p.kind === "thrift" ? "/thrift" : "/shop"} className="mb-5 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" aria-hidden="true" />{p.kind === "thrift" ? t("nav_thrift") : t("nav_shop")}</Link>
-      <div className="grid items-start gap-7 md:grid-cols-[1.1fr_1fr] md:gap-16 lg:gap-24">
+      <div className="grid items-start gap-8 md:grid-cols-[1.12fr_0.88fr] md:gap-16 lg:gap-24">
       <div className="aspect-[4/5] overflow-hidden rounded-md bg-secondary">
         <img src={p.image_url} alt={name} className="h-full w-full object-contain p-[8%]" fetchPriority="high" />
       </div>
-      <div className="min-w-0 md:pt-2">
+      <div className="min-w-0 md:sticky md:top-28 md:pt-3">
         <p className="text-xs text-muted-foreground">{p.kind === 'thrift' ? t('tag_thrift') : locale === 'de' ? 'Neu' : 'New'}{p.preorder && <> · {t('tag_preorder')}</>}</p>
-        <h1 className="mt-3 break-words text-3xl tracking-normal md:text-4xl lg:text-5xl">{name}</h1>
+        <h1 className="mt-4 break-words font-serif text-4xl font-normal tracking-[-0.035em] md:text-5xl lg:text-[56px]">{name}</h1>
         <div className="mt-3 text-xl md:text-2xl"><Price current={Number(p.price_ghs)} original={p.compare_at_ghs===null?null:Number(p.compare_at_ghs)}/></div>
         {p.needs_review&&<p className="mt-3 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Preis und Details noch nicht bestätigt':'Preview piece · price and details not yet confirmed'}</p>}
         {productDesc(p, locale) && <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{productDesc(p, locale)}</p>}
@@ -83,7 +83,7 @@ function ProductPage() {
         {singleSize && p.sizes[0] && <p className="mt-8 text-sm"><span className="font-medium">{t("size")}:</span> {p.sizes[0]}</p>}
         {p.measurements && <p className="mt-3 break-words text-xs leading-relaxed text-muted-foreground"><span className="font-medium">{t('measurements')}:</span> {p.measurements}</p>}
 
-        <Button type="button" className="mt-6 h-12 w-full gap-3 rounded-sm text-sm" disabled={soldOut || chosen === null} onClick={add}>
+        <Button type="button" className="mt-7 h-14 w-full gap-3 rounded-none text-[13px] uppercase tracking-[0.08em]" disabled={soldOut || chosen === null} onClick={add}>
           <ShoppingBag className="size-4" aria-hidden="true" />
           {soldOut ? t("sold_out") : chosen === null ? t("choose_size") : t("add_to_bag")}
         </Button>
@@ -91,7 +91,7 @@ function ProductPage() {
           {p.preorder ? t("preorder_note") : p.kind === "thrift" ? t("thrift_note") : t("delivery_note")}
         </p>
 
-        <Accordion type="multiple" className="mt-7 border-t border-border">
+        <Accordion type="multiple" className="mt-8 border-t border-border">
           <AccordionItem value="details">
             <AccordionTrigger>{locale === 'de' ? 'Details & Pflege' : 'Details & care'}</AccordionTrigger>
             <AccordionContent>

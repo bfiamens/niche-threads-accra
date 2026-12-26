@@ -20,7 +20,7 @@ export function Catalog({ to, kind, category, show, title, lead, extra }: {
       <h1 className="page-title">{title}</h1>
       <p className="mt-4 max-w-[560px] text-base leading-relaxed text-muted-foreground">{lead}</p>
       {extra}
-      <div className="mt-10 flex gap-7 overflow-x-auto text-[15px]">
+      <div className="mt-10 flex gap-7 overflow-x-auto border-b border-border/70 text-[13px] tracking-[0.025em]">
         {to === "/shop" && ([["all", "all"], ["new", "filter_new"], ["thrift", "filter_thrift"]] as const).map(([v, k]) => (
           <Link key={v} to="/shop" search={{ ...(category ? { category } : {}), ...(v === "all" ? {} : { show: v }) }} className={tab((show ?? "all") === v && (v !== "all" || !category))}>{v === "all" ? t("all") : t(k)}</Link>
         ))}
