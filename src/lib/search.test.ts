@@ -33,7 +33,13 @@ describe('searchProducts', () => {
 
   it('matches across product details and requires every search term', () => {
     const shirt = product();
-    const trousers = product({ id: 'trousers', name_en: 'Linen Trousers', category: 'Bottoms' });
+    const trousers = product({
+      id: 'trousers',
+      name_en: 'Linen Trousers',
+      category: 'Bottoms',
+      color: 'Black',
+      style_tags: ['tailored'],
+    });
     expect(searchProducts([shirt, trousers], 'cream summer', 'en')).toEqual([shirt]);
     expect(searchProducts([shirt, trousers], 'cream leather', 'en')).toEqual([]);
   });
