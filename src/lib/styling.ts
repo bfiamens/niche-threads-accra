@@ -17,10 +17,9 @@ export function styleScore(p: Product, style: StyleKey) {
 }
 
 export function buildLook(products: Product[], style: StyleKey, anchor?: Product) {
-  const available = products.filter(p => p.published && p.stock > 0 && !p.preorder);
+  const available = products.filter(p => p.published && p.stock > 0 && !p.preorder && p.id !== anchor?.id);
   const categories = ['Tops', 'Bottoms', 'Shoes', 'Accessories'];
   return categories.flatMap(category => {
-    if (anchor?.category === category) return anchor.stock > 0 && !anchor.preorder ? [anchor] : [];
     const options = available.filter(p => p.category === category)
       .sort((a,b) => styleScore(b, style) - styleScore(a, style) || a.sort - b.sort);
     return options[0] ? [options[0]] : [];
