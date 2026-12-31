@@ -56,7 +56,7 @@ function ProductPage() {
   }
 
   return (
-    <><section className="wrap pb-10 pt-5 md:pb-16 md:pt-8">
+    <><section className="wrap niche-product pb-10 pt-5 md:pb-16 md:pt-8">
       <Link to={p.kind === "thrift" ? "/thrift" : "/shop"} className="mb-5 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" aria-hidden="true" />{p.kind === "thrift" ? t("nav_thrift") : t("nav_shop")}</Link>
       <div className="grid items-start gap-8 md:grid-cols-[1.12fr_0.88fr] md:gap-16 lg:gap-24">
       <div className="aspect-[4/5] overflow-hidden bg-[#f5f4f1]">
