@@ -143,3 +143,121 @@
 }
 
 /* Product photography should feel like a clean fashion catalogue, not a framed card. */
+
+
+/* ── NICHÉ / EDITORIAL DIRECTION ─────────────────────────────────────── */
+:root {
+  --background: oklch(0.975 0.012 82);
+  --foreground: oklch(0.17 0.012 65);
+  --card: oklch(0.99 0.008 82);
+  --card-foreground: oklch(0.17 0.012 65);
+  --popover: oklch(0.99 0.008 82);
+  --popover-foreground: oklch(0.17 0.012 65);
+  --primary: oklch(0.19 0.012 65);
+  --primary-foreground: oklch(0.98 0.008 82);
+  --secondary: oklch(0.935 0.018 78);
+  --secondary-foreground: oklch(0.2 0.012 65);
+  --muted: oklch(0.945 0.012 78);
+  --muted-foreground: oklch(0.48 0.012 65);
+  --accent: oklch(0.89 0.025 76);
+  --accent-foreground: oklch(0.18 0.012 65);
+  --border: oklch(0.87 0.014 78);
+  --input: oklch(0.87 0.014 78);
+  --ring: oklch(0.32 0.02 65);
+  --radius: 0.15rem;
+}
+html { background: var(--background); }
+body { letter-spacing: -0.012em; }
+h1, h2, h3 { text-wrap: balance; }
+.wrap { max-width: 1440px; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px); }
+.eyebrow { font-size: 10px; letter-spacing: .19em; font-weight: 600; }
+a { text-underline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Header: quiet, architectural, and sharply separated from the content. */
+header.print\\:hidden {
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent) !important;
+}
+header.print\\:hidden > div {
+  min-height: 72px;
+}
+header.print\\:hidden a.font-serif {
+  font-size: 36px;
+  letter-spacing: -.075em;
+}
+header.print\\:hidden nav a {
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+/* Hero: let the campaign image carry the first impression. */
+main > section:first-child {
+  min-height: min(820px, 92svh) !important;
+  padding-top: 110px !important;
+  background: #26231f;
+}
+main > section:first-child > .wrap {
+  min-height: min(700px, 78svh) !important;
+  padding-bottom: clamp(48px, 8vh, 96px) !important;
+}
+main > section:first-child h1 {
+  max-width: 760px;
+  font-size: clamp(58px, 9vw, 132px) !important;
+  line-height: .88 !important;
+  letter-spacing: -.075em !important;
+  font-weight: 400 !important;
+}
+main > section:first-child p:not(.eyebrow) {
+  max-width: 390px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+main > section:first-child .eyebrow { color: #e6ded2 !important; }
+main > section:first-child img { object-position: center 38% !important; }
+main > section:first-child .bg-gradient-to-r {
+  background-image: linear-gradient(90deg, rgb(15 13 11 / .74) 0%, rgb(15 13 11 / .3) 48%, rgb(15 13 11 / .04) 100%);
+}
+
+/* Sections: more breathing room, stronger editorial hierarchy. */
+main > section:not(:first-child) { scroll-margin-top: 90px; }
+main > section h2 { letter-spacing: -.055em; }
+main > section .border-b { border-color: color-mix(in oklab, var(--foreground) 28%, transparent); }
+
+/* Catalogue: clean image field, no rounded-card template look. */
+.group > div:first-child {
+  background: oklch(0.935 0.016 78) !important;
+  border-radius: 0 !important;
+}
+.group > div:first-child img {
+  padding: 3% !important;
+  mix-blend-mode: multiply;
+  transition: transform .8s cubic-bezier(.2,.65,.25,1), opacity .4s ease;
+}
+.group:hover > div:first-child img { transform: scale(1.045); }
+.group > a:nth-child(2) { color: var(--foreground); }
+.group > a:nth-child(2) > div { padding-top: 14px; }
+.group > a:nth-child(2) span { letter-spacing: -.025em; }
+.group > a:nth-child(2) p { letter-spacing: .14em; font-size: 9px; }
+
+/* Buttons and fields: square-edged, deliberate, not generic pill UI. */
+a[class*="rounded-full"][class*="bg-primary"],
+button[class*="rounded-full"][class*="bg-primary"] {
+  border-radius: 2px !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: 10px !important;
+}
+input, textarea, select { border-radius: 2px !important; }
+
+/* Footer becomes a quiet colophon. */
+footer { border-top: 1px solid var(--border); }
+footer .font-serif { letter-spacing: -.07em; }
+@media (max-width: 767px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  header.print\\:hidden > div { min-height: 62px; }
+  header.print\\:hidden nav { gap: 20px; }
+  main > section:first-child { min-height: 78svh !important; }
+  main > section:first-child > .wrap { min-height: 66svh !important; }
+  main > section:first-child h1 { font-size: clamp(54px, 15vw, 82px) !important; }
+}
