@@ -175,17 +175,17 @@ a { text-underline-offset: 4px; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Header: quiet, architectural, and sharply separated from the content. */
-header {
+header.print\\:hidden {
   border-color: color-mix(in oklab, var(--foreground) 14%, transparent) !important;
 }
-header > div {
+header.print\\:hidden > div {
   min-height: 72px;
 }
-header a.font-serif {
+header.print\\:hidden a.font-serif {
   font-size: 36px;
   letter-spacing: -.075em;
 }
-header nav a {
+header.print\\:hidden nav a {
   font-size: 10px;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -255,7 +255,7 @@ footer { border-top: 1px solid var(--border); }
 footer .font-serif { letter-spacing: -.07em; }
 @media (max-width: 767px) {
   .wrap { padding-left: 18px; padding-right: 18px; }
-  header > div { min-height: 62px; }
+  header.print\\:hidden > div { min-height: 62px; }
   header nav { gap: 20px; }
   main > section:first-child { min-height: 78svh !important; }
   main > section:first-child > .wrap { min-height: 66svh !important; }
