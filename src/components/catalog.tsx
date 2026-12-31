@@ -26,7 +26,7 @@ export function Catalog({ to, kind, category, show, title, lead, extra }: {
   });
   const tab = (active: boolean) => cn("whitespace-nowrap border-b pb-2 transition-colors", active ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground");
   return (
-    <section className="wrap pt-14 md:pt-20">
+    <section className="wrap niche-catalog pt-14 md:pt-20">
       <div className="max-w-[680px]">
         <p className="eyebrow mb-3">{to === "/thrift" ? (locale === "de" ? "Einzelstücke" : "One of one") : (locale === "de" ? "Die Auswahl" : "The collection")}</p>
         <h1 className="page-title">{title}</h1>
