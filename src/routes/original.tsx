@@ -18,7 +18,7 @@ function OriginalNiche() {
         <Link to="/bag" className="text-[11px] hover:underline">Bag ↗</Link>
       </div>
       <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 border-b border-[#e6e6e3] py-4 text-[11px] uppercase tracking-[0.14em]">
-        {['Women','Men','Kids','Thrift','Outfits','Club'].map(label => <Link key={label} to={label==='Thrift'?'/thrift':label==='Outfits'?'/outfits':label==='Club'?'/club':'/shop'}>{label}</Link>)}
+        {['Women','Men','Kids','Thrift','Outfits'].map(label => <Link key={label} to={label==='Thrift'?'/thrift':label==='Outfits'?'/outfits':label==='Club'?'/club':'/shop'}>{label}</Link>)}
       </nav>
       <section className="grid min-h-[650px] items-center gap-8 py-12 md:grid-cols-2 md:gap-16 md:py-16">
         <div className="order-2 md:order-1">
