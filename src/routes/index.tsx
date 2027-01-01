@@ -60,6 +60,7 @@ function Home() {
         </div>
       </section>
 
+      <div className="wrap flex justify-end pb-5"><Link to="/original" className="inline-flex items-center gap-2 border-b border-foreground/50 pb-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground">Explore the original Niché <ArrowUpRight className="size-3" /></Link></div>
       <section className="wrap grid grid-cols-2 border-y border-border md:grid-cols-4">
         {[
           { name: 'Women', note: 'A considered edit', to: '/shop' as const },
