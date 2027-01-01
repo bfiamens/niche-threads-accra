@@ -1,5 +1,5 @@
 import { Link, useRouter, useLocation } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useI18n, type TKey } from '@/lib/i18n';
 import { useCart } from '@/lib/cart';
 import { useWishlist } from '@/lib/wishlist';
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { UserRound, ShoppingBag, ArrowLeft, Heart, Languages, ArrowUpRight } from 'lucide-react';
+import { UserRound, ShoppingBag, ArrowLeft, Heart, Languages, ArrowUpRight, Menu, X } from 'lucide-react';
 import { Price } from '@/components/price';
 import { SearchPanel } from '@/components/search-panel';
 import { PhotoRequest } from '@/components/photo-request';
@@ -42,18 +42,35 @@ export function SiteHeader() {
   const router = useRouter();
   const path = useLocation({ select: location => location.pathname });
   const de = locale === 'de';
-  const nav: [string, string][] = [['/shop', t('nav_shop')], ['/thrift', t('nav_thrift')], ['/outfits', 'Outfits'], ['/stories', 'Journal'], ['/help', t('nav_help')]];
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 backdrop-blur-md print:hidden">
       <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 py-3 md:h-[82px] md:gap-x-7 md:py-0">
         <div className="flex items-center gap-1">
           {path !== '/' && <Button variant="ghost" size="icon" type="button" className="-ml-2 size-9" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: '/' }))} aria-label={de ? 'Zurück' : 'Back'} title={de ? 'Zurück' : 'Back'}><ArrowLeft className="size-4" /></Button>}
           <Brand />
         </div>
-        <nav className="order-3 col-span-3 flex gap-6 overflow-x-auto pb-1 text-[13px] md:order-none md:col-span-1 md:justify-center md:gap-7 md:pb-0" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
-          {nav.map(([to, label]) => <Link key={to} to={to} className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: '!text-foreground underline decoration-accent decoration-2 underline-offset-8' }}>{label}</Link>)}
-        </nav>
+        <div className="flex items-center justify-center">
+          <button type="button" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-controls="niche-menu" className="group inline-flex items-center gap-3 px-3 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-accent">
+            {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            <span>{menuOpen ? (de ? 'Schließen' : 'Close') : (de ? 'Menü' : 'Menu')}</span>
+          </button>
+        </div>
         <div className="flex items-center justify-end gap-0.5">
           <SearchPanel />
           <PhotoRequest />
@@ -70,6 +87,44 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    {menuOpen && <div id="niche-menu" className="fixed inset-x-0 top-[65px] z-40 h-[calc(100dvh-65px)] overflow-y-auto border-t border-border bg-[#f4f1ec] text-[#242321] shadow-2xl md:top-[82px] md:h-[calc(100dvh-82px)]">
+      <div className="wrap grid min-h-full gap-10 py-8 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:py-12">
+        <div>
+          <div className="mb-8 flex items-center justify-between"><p className="text-[9px] uppercase tracking-[0.24em] text-[#746d64]">Niché / {de ? 'Entdecken' : 'Discover'}</p><span className="text-[9px] uppercase tracking-[0.2em] text-[#746d64]">01 — 05</span></div>
+          <div className="flex flex-col">
+            {[
+              ['/shop', de ? 'Alle Stücke' : 'All pieces', '01'],
+              ['/thrift', 'Thrift / One of one', '02'],
+              ['/outfits', 'Outfits & styling', '03'],
+              ['/stories', 'Journal', '04'],
+              ['/help', de ? 'Hilfe & Kontakt' : 'Help & contact', '05'],
+            ].map(([to, label, number]) => <Link key={to} to={to as '/shop' | '/thrift' | '/outfits' | '/stories' | '/help'} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-[#d8d1c8] py-3.5 font-serif text-[clamp(2rem,5vw,4.4rem)] leading-none transition-colors hover:text-[#8b7355] md:py-4"><span className="transition-transform duration-300 group-hover:translate-x-2">{label}</span><span className="font-sans text-[10px] tracking-widest text-[#8a8278]">{number} ↗</span></Link>)}
+          </div>
+          <div className="pt-8">
+            <p className="mb-4 text-[9px] uppercase tracking-[0.22em] text-[#746d64]">{de ? 'Nach Bereich' : 'Shop by department'}</p>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+              {['Women', 'Men', 'Kids', 'Tops', 'Bottoms', 'Shoes', 'Accessories'].map((category) => <Link key={category} to="/shop" search={{ category }} onClick={() => setMenuOpen(false)} className="border-b border-[#d8d1c8] pb-2 text-[12px] transition-colors hover:border-[#8b7355] hover:text-[#8b7355]">{category} ↗</Link>)}
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col justify-between gap-10 border-t border-[#d8d1c8] pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+          <div>
+            <p className="mb-6 text-[9px] uppercase tracking-[0.22em] text-[#746d64]">{de ? 'Finde deinen Ausdruck' : 'A wardrobe without one dress code'}</p>
+            <p className="max-w-md font-serif text-4xl leading-[1.02] md:text-[clamp(3rem,5vw,5.2rem)]">Not one look.<br/><span className="italic text-[#8b7355]">Your own point of view.</span></p>
+            <p className="mt-6 max-w-sm text-[13px] leading-[1.8] text-[#746d64]">{de ? 'Von zeitlosen Basics bis zu besonderen Fundstücken. Entdecke, was zu dir passt.' : 'From old-school classics to streetwear, sport, statement pieces and unexpected finds. Dress in your own direction.'}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-[#d8d1c8] pt-6 text-[12px]">
+            <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Saved pieces ↗</Link>
+            <Link to="/bag" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your bag ↗</Link>
+            <Link to={account.data ? '/account' : '/auth'} onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your account ↗</Link>
+            <Link to="/track" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Track an order ↗</Link>
+            <Link to="/original" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Original Niché experience ↗</Link>
+          </div>
+          <p className="text-[9px] uppercase tracking-[0.2em] text-[#746d64]">Kumasi, Ghana · Delivered across Ghana</p>
+        </div>
+      </div>
+    </div>}
+    </>
   );
 }
 

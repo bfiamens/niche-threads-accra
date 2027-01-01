@@ -64,12 +64,12 @@ function ProductPage() {
     <><section className="wrap pb-10 pt-5 md:pb-16 md:pt-8">
       <Link to={p.kind === "thrift" ? "/thrift" : "/shop"} className="mb-5 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" aria-hidden="true" />{p.kind === "thrift" ? t("nav_thrift") : t("nav_shop")}</Link>
       <div className="grid items-start gap-7 md:grid-cols-[1.1fr_1fr] md:gap-16 lg:gap-24">
-      <div className="aspect-[4/5] overflow-hidden rounded-md bg-secondary">
-        <img src={p.image_url} alt={name} className="h-full w-full object-contain p-[8%]" fetchPriority="high" />
+      <div className="aspect-[4/5] overflow-hidden bg-secondary">
+        <img src={p.image_url} alt={name} className="h-full w-full object-contain p-[7%] transition-transform duration-700 hover:scale-[1.025]" fetchPriority="high" />
       </div>
       <div className="min-w-0 md:pt-2">
         <p className="text-xs text-muted-foreground">{p.kind === 'thrift' ? t('tag_thrift') : locale === 'de' ? 'Neu' : 'New'}{p.preorder && <> · {t('tag_preorder')}</>}</p>
-        <h1 className="mt-3 break-words text-3xl tracking-normal md:text-4xl lg:text-5xl">{name}</h1>
+        <h1 className="mt-3 break-words font-serif text-4xl font-normal leading-[0.98] tracking-[-0.035em] md:text-5xl lg:text-6xl">{name}</h1>
         <div className="mt-3 flex items-center justify-between gap-4"><div className="text-xl md:text-2xl"><Price current={Number(p.price_ghs)} original={p.compare_at_ghs===null?null:Number(p.compare_at_ghs)}/></div><Button type="button" variant="outline" size="icon" className={cn('rounded-full', wishlist.has(p.id) && 'border-accent text-accent')} onClick={() => { const saving = !wishlist.has(p.id); wishlist.toggle(p.id); if (saving) recordProductInterest(p, 'save'); }} aria-pressed={wishlist.has(p.id)} aria-label={wishlist.has(p.id) ? (locale === 'de' ? 'Aus gespeicherten Stücken entfernen' : 'Remove from saved pieces') : (locale === 'de' ? 'Stück speichern' : 'Save piece')}><Heart className={cn('size-4', wishlist.has(p.id) && 'fill-current')} /></Button></div>
         {p.needs_review&&<p className="mt-3 text-xs text-muted-foreground">{locale==='de'?'Musterstück · Preis und Details noch nicht bestätigt':'Preview piece · price and details not yet confirmed'}</p>}
         {productDesc(p, locale) && <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{productDesc(p, locale)}</p>}
@@ -96,7 +96,7 @@ function ProductPage() {
           {p.preorder ? t("preorder_note") : p.kind === "thrift" ? t("thrift_note") : t("delivery_note")}
         </p>
 
-        <Accordion type="multiple" className="mt-7 border-t border-border">
+        <Accordion type="multiple" className="mt-8 border-t border-border">
           <AccordionItem value="details">
             <AccordionTrigger>{locale === 'de' ? 'Details & Pflege' : 'Details & care'}</AccordionTrigger>
             <AccordionContent>
