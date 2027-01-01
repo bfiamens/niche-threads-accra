@@ -48,13 +48,13 @@ function Home() {
             </div>
             <a href="#new-in" className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground"><ArrowDownRight className="size-4 text-accent" />{de ? 'Entdecke die Auswahl' : 'Discover the edit'}</a>
           </div>
-          <div className="editorial-frame relative min-h-[430px] overflow-hidden bg-secondary lg:min-h-[650px]">
+          <Link to="/shop" aria-label={de ? "Kollektion entdecken" : "Explore the collection"} className="editorial-frame group relative block min-h-[430px] overflow-hidden bg-secondary lg:min-h-[650px]">
             <img src={hero.url} alt="Niché collection" fetchPriority="high" className="editorial-image absolute inset-0 h-full w-full object-cover object-[center_20%]" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-primary/65 to-transparent p-6 pt-24 text-primary-foreground md:p-8 md:pt-32">
               <p className="max-w-[210px] font-serif text-2xl italic leading-tight">{de ? 'Sorgfältig gewählt, um gelebt zu werden.' : 'Chosen with care, made to be lived in.'}</p>
-              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-primary-foreground/50"><ArrowUpRight className="size-5" /></span>
+              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-primary-foreground/50 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"><ArrowUpRight className="size-5" /></span>
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
