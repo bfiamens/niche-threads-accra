@@ -80,7 +80,7 @@ function Home() {
       <section className="wrap grid gap-8 py-16 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-24">
         <div>
           <p className="eyebrow mb-4">Niché / A point of view</p>
-          <h2 className="max-w-md font-serif text-4xl font-normal leading-[0.98] tracking-[-0.035em] md:text-6xl">A little classic.<br /><span className="italic text-accent">A little unexpected.</span></h2>
+          <h2 className="max-w-md font-serif text-4xl font-normal leading-[0.98] tracking-[-0.035em] md:text-6xl">More than<br /><span className="italic text-accent">what you wear.</span></h2>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{de ? 'Von zurückhaltend bis ausdrucksstark — gute Kleidung folgt keinem einzigen Dresscode.' : 'From understated to expressive, good style never belongs to just one dress code.'}</p>
         </div>
         <div className="grid grid-cols-2 border-y border-border sm:grid-cols-3">
