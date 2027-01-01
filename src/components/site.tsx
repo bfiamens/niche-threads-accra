@@ -98,7 +98,7 @@ export function SiteHeader() {
               ['/outfits', 'Outfits & styling', '03'],
               ['/stories', 'Journal', '04'],
               ['/help', de ? 'Hilfe & Kontakt' : 'Help & contact', '05'],
-            ].map(([to, label, number]) => <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-3.5 font-serif text-3xl transition-colors hover:text-accent md:py-4 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
+            ].map(([to, label, number]) => <Link key={to} to={to as '/shop' | '/thrift' | '/outfits' | '/stories' | '/help'} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-3.5 font-serif text-3xl transition-colors hover:text-accent md:py-4 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
             <div className="pt-7">
               <p className="eyebrow mb-4">{de ? 'Nach Kategorie' : 'Shop by category'}</p>
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
