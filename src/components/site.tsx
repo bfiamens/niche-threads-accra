@@ -88,7 +88,7 @@ export function SiteHeader() {
       </div>
     </header>
     {menuOpen && <div id="niche-menu" className="fixed inset-x-0 top-[65px] z-40 max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-border bg-background shadow-2xl md:top-[82px]">
-      <div className="wrap grid gap-10 py-10 md:grid-cols-[1.15fr_1fr] md:py-16">
+      <div className="wrap grid gap-9 py-7 md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-12">
         <div>
           <p className="eyebrow mb-6">Niché — {de ? 'Entdecken' : 'Discover'}</p>
           <div className="flex flex-col">
@@ -98,7 +98,13 @@ export function SiteHeader() {
               ['/outfits', 'Outfits & styling', '03'],
               ['/stories', 'Journal', '04'],
               ['/help', de ? 'Hilfe & Kontakt' : 'Help & contact', '05'],
-            ].map(([to, label, number]) => <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-4 font-serif text-3xl transition-colors hover:text-accent md:py-5 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
+            ].map(([to, label, number]) => <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-3.5 font-serif text-3xl transition-colors hover:text-accent md:py-4 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
+            <div className="pt-7">
+              <p className="eyebrow mb-4">{de ? 'Nach Kategorie' : 'Shop by category'}</p>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+                {['Tops', 'Bottoms', 'Shoes', 'Accessories'].map((category) => <Link key={category} to="/shop" search={{ category }} onClick={() => setMenuOpen(false)} className="border-b border-border/70 pb-2 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground">{category} ↗</Link>)}
+              </div>
+            </div>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-10 md:pl-12">
