@@ -118,6 +118,7 @@ export function SiteHeader() {
             <Link to="/bag" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your bag ↗</Link>
             <Link to={account.data ? '/account' : '/auth'} onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your account ↗</Link>
             <Link to="/track" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Track an order ↗</Link>
+            <Link to="/original" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Original Niché experience ↗</Link>
           </div>
           <p className="text-[9px] uppercase tracking-[0.2em] text-[#746d64]">Kumasi, Ghana · Delivered across Ghana</p>
         </div>
