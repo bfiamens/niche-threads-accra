@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { UserRound, ShoppingBag, ArrowLeft, Heart, Languages, ArrowUpRight } from 'lucide-react';
+import { UserRound, ShoppingBag, ArrowLeft, Heart, Languages, ArrowUpRight, Menu, X } from 'lucide-react';
 import { Price } from '@/components/price';
 import { SearchPanel } from '@/components/search-panel';
 import { PhotoRequest } from '@/components/photo-request';
@@ -42,6 +42,7 @@ export function SiteHeader() {
   const router = useRouter();
   const path = useLocation({ select: location => location.pathname });
   const de = locale === 'de';
+  const [menuOpen, setMenuOpen] = useState(false);
   const nav: [string, string][] = [['/shop', t('nav_shop')], ['/thrift', t('nav_thrift')], ['/outfits', 'Outfits'], ['/stories', 'Journal'], ['/help', t('nav_help')]];
 
   return (
@@ -51,9 +52,12 @@ export function SiteHeader() {
           {path !== '/' && <Button variant="ghost" size="icon" type="button" className="-ml-2 size-9" onClick={() => (window.history.length > 1 ? router.history.back() : router.navigate({ to: '/' }))} aria-label={de ? 'Zurück' : 'Back'} title={de ? 'Zurück' : 'Back'}><ArrowLeft className="size-4" /></Button>}
           <Brand />
         </div>
-        <nav className="order-3 col-span-3 flex gap-6 overflow-x-auto pb-1 text-[13px] md:order-none md:col-span-1 md:justify-center md:gap-7 md:pb-0" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
-          {nav.map(([to, label]) => <Link key={to} to={to} className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: '!text-foreground underline decoration-accent decoration-2 underline-offset-8' }}>{label}</Link>)}
-        </nav>
+        <div className="flex items-center justify-center">
+          <button type="button" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-controls="niche-menu" className="group inline-flex items-center gap-3 px-3 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-accent">
+            {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            <span>{menuOpen ? (de ? 'Schließen' : 'Close') : (de ? 'Menü' : 'Menu')}</span>
+          </button>
+        </div>
         <div className="flex items-center justify-end gap-0.5">
           <SearchPanel />
           <PhotoRequest />
@@ -70,6 +74,36 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    {menuOpen && <div id="niche-menu" className="fixed inset-x-0 top-[65px] z-40 max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-border bg-background shadow-2xl md:top-[82px]">
+      <div className="wrap grid gap-10 py-10 md:grid-cols-[1.15fr_1fr] md:py-16">
+        <div>
+          <p className="eyebrow mb-6">Niché — {de ? 'Entdecken' : 'Discover'}</p>
+          <div className="flex flex-col">
+            {[
+              ['/shop', de ? 'Alle Stücke' : 'All pieces', '01'],
+              ['/thrift', 'Thrift / One of one', '02'],
+              ['/outfits', 'Outfits & styling', '03'],
+              ['/stories', 'Journal', '04'],
+              ['/help', de ? 'Hilfe & Kontakt' : 'Help & contact', '05'],
+            ].map(([to, label, number]) => <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-4 font-serif text-3xl transition-colors hover:text-accent md:py-5 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
+          </div>
+        </div>
+        <div className="flex flex-col justify-between gap-10 md:pl-12">
+          <div>
+            <p className="eyebrow mb-5">{de ? 'Finde deinen Ausdruck' : 'Find your expression'}</p>
+            <p className="max-w-md font-serif text-4xl leading-[1.02] md:text-6xl">Not one look.<br/><span className="italic text-accent">Your own point of view.</span></p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{de ? 'Von zeitlosen Basics bis zu besonderen Fundstücken. Entdecke, was zu dir passt.' : 'From considered essentials to unexpected finds. Explore the pieces that feel like you.'}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-border pt-6 text-sm">
+            <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="hover:text-accent">Saved pieces ↗</Link>
+            <Link to="/bag" onClick={() => setMenuOpen(false)} className="hover:text-accent">Your bag ↗</Link>
+            <Link to={account.data ? '/account' : '/auth'} onClick={() => setMenuOpen(false)} className="hover:text-accent">Your account ↗</Link>
+            <Link to="/track" onClick={() => setMenuOpen(false)} className="hover:text-accent">Track an order ↗</Link>
+          </div>
+          <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Kumasi, Ghana · Delivered across Ghana</p>
+        </div>
+      </div>
+    </div>}
   );
 }
 
