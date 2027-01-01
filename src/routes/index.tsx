@@ -104,7 +104,7 @@ function Home() {
           </Link>
           <div className="divide-y divide-border border-t border-border">
             {rest.map((product, index) => <Link key={product.id} to="/product/$id" params={{ id: product.id }} className="group flex items-center gap-5 py-5">
-              <div className="aspect-[4/3] w-32 shrink-0 overflow-hidden rounded-[8px] bg-secondary md:w-40"><img src={product.image_url} alt="" className="h-full w-full object-contain p-[9%] transition-transform duration-500 group-hover:scale-105" /></div>
+              <div className="aspect-[4/3] w-32 shrink-0 overflow-hidden bg-secondary md:w-40"><img src={product.image_url} alt="" className="h-full w-full object-contain p-[9%] transition-transform duration-500 group-hover:scale-105" /></div>
               <div><p className="eyebrow">Story · 00{index + 2}</p><p className="mt-2 font-serif text-2xl leading-tight md:text-3xl">{productName(product, locale)}</p><ArrowUpRight className="mt-3 size-4 text-accent" /></div>
             </Link>)}
           </div>
@@ -121,8 +121,8 @@ function Home() {
       </section>}
 
       <section className="wrap py-20 md:py-28">
-        <div className="grid gap-px overflow-hidden rounded-[12px] border border-border bg-border md:grid-cols-3">
-          {[[t('why_1_t'), t('why_1')], [t('why_2_t'), t('why_2')], [t('why_3_t'), t('why_3')]].map(([title, text], index) => <div key={title} className="bg-background p-6 md:p-8"><p className="font-serif text-2xl italic text-accent">0{index + 1}</p><h3 className="mt-5 font-medium">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}
+        <div className="grid gap-0 border-y border-border md:grid-cols-3 md:divide-x md:divide-border">
+          {[[t('why_1_t'), t('why_1')], [t('why_2_t'), t('why_2')], [t('why_3_t'), t('why_3')]].map(([title, text], index) => <div key={title} className="bg-background py-7 md:px-7 md:py-9"><p className="font-serif text-2xl italic text-accent">0{index + 1}</p><h3 className="mt-5 font-medium">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}
         </div>
       </section>
     </>
