@@ -27,11 +27,11 @@ function Home() {
   return (
     <>
       <section className="wrap pb-8 pt-5 md:pb-12 md:pt-8">
-        <div className="grid overflow-hidden rounded-[14px] bg-secondary lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="relative flex min-h-[430px] flex-col justify-between p-7 md:p-10 lg:min-h-[650px] lg:p-14">
+        <div className="grid overflow-hidden border-y border-border bg-background lg:grid-cols-[0.88fr_1.12fr]">
+          <div className="relative flex min-h-[430px] flex-col justify-between px-2 py-8 md:px-8 md:py-10 lg:min-h-[650px] lg:py-14 lg:pl-12 lg:pr-10">
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Niché · 001</p>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Kumasi, Ghana</p>
+              <p className="eyebrow">Niché / Independent fashion / 001</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Kumasi, Ghana · Est. Niché</p>
             </div>
             <div className="py-12">
               <p className="mb-5 flex items-center gap-2 text-xs font-medium text-accent"><span className="h-px w-7 bg-accent" />{t('hero_eyebrow')}</p>
@@ -46,7 +46,7 @@ function Home() {
             </div>
             <a href="#new-in" className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground"><ArrowDownRight className="size-4 text-accent" />{de ? 'Entdecke die Auswahl' : 'Discover the edit'}</a>
           </div>
-          <div className="editorial-frame relative min-h-[430px] overflow-hidden lg:min-h-[650px]">
+          <div className="editorial-frame relative min-h-[430px] overflow-hidden bg-secondary lg:min-h-[650px]">
             <img src={hero.url} alt="Niché collection" fetchPriority="high" className="editorial-image absolute inset-0 h-full w-full object-cover object-[center_20%]" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-primary/65 to-transparent p-6 pt-24 text-primary-foreground md:p-8 md:pt-32">
               <p className="max-w-[210px] font-serif text-2xl italic leading-tight">{de ? 'Sorgfältig gewählt, um gelebt zu werden.' : 'Chosen with care, made to be lived in.'}</p>
@@ -57,7 +57,7 @@ function Home() {
       </section>
 
       <div className="overflow-hidden border-y border-border py-3">
-        <div className="wrap flex items-center justify-between gap-5 whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.2em] text-muted-foreground md:text-[10px]">
+        <div className="wrap flex items-center justify-between gap-5 whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.24em] text-muted-foreground md:text-[10px]">
           <span>{de ? 'Neue Mode' : 'New fashion'}</span><span className="text-accent">✦</span><span>{de ? 'Einzigartige Funde' : 'One-of-one finds'}</span><span className="hidden text-accent sm:inline">✦</span><span className="hidden sm:inline">{de ? 'Persönlich gestylt' : 'Personally styled'}</span><span className="hidden text-accent md:inline">✦</span><span className="hidden md:inline">GH₵ · Ghana</span>
         </div>
       </div>
@@ -88,7 +88,7 @@ function Home() {
           </div>
           {look.length > 0 && <div className="relative grid grid-cols-3 items-end gap-2 md:gap-4">
             {look.map((product, index) => <Link key={product.id} to="/product/$id" params={{ id: product.id }} className="group" style={{ transform: `translateY(${index === 1 ? '-24px' : index === 2 ? '18px' : '0'})` }}>
-              <div className="aspect-[3/4] overflow-hidden rounded-[8px] bg-secondary"><img src={product.image_url} alt={productName(product, locale)} className="h-full w-full object-contain p-[9%] transition-transform duration-700 group-hover:scale-105" /></div>
+              <div className="aspect-[3/4] overflow-hidden rounded-none bg-secondary"><img src={product.image_url} alt={productName(product, locale)} className="h-full w-full object-contain p-[9%] transition-transform duration-700 group-hover:scale-105" /></div>
               <p className="mt-3 text-[11px] text-primary-foreground/70 md:text-xs">{productName(product, locale)}</p>
             </Link>)}
           </div>}
@@ -98,7 +98,7 @@ function Home() {
       {lead && <section className="wrap pt-20 md:pt-28">
         <div className="flex items-end justify-between border-b border-border pb-5"><div><p className="eyebrow mb-3">{de ? 'Notizen aus dem Atelier' : 'Notes from the atelier'}</p><h2 className="font-serif text-5xl font-normal md:text-6xl">Journal<span className="italic text-accent">.</span></h2></div><Link to="/stories" className={textLink}>{de ? 'Alle Geschichten' : 'All stories'}{arrow}</Link></div>
         <div className="mt-8 grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
-          <Link to="/product/$id" params={{ id: lead.id }} className="editorial-frame group relative block aspect-[4/3] overflow-hidden rounded-[10px] bg-secondary">
+          <Link to="/product/$id" params={{ id: lead.id }} className="editorial-frame group relative block aspect-[4/3] overflow-hidden rounded-none bg-secondary">
             <img src={lead.image_url} alt={productName(lead, locale)} className="editorial-image h-full w-full object-contain p-[9%]" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/80 to-transparent p-6 pt-20 text-primary-foreground"><p className="eyebrow !text-primary-foreground/65">Story · 001</p><p className="mt-2 font-serif text-3xl md:text-4xl">{productName(lead, locale)}</p></div>
           </Link>
