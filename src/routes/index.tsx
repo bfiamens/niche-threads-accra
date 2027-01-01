@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import hero from '@/assets/niche-hero.webp.asset.json';
 import { useI18n, type TKey } from '@/lib/i18n';
 import { CATEGORIES, productName, productsQuery } from '@/lib/store';
@@ -61,6 +62,27 @@ function Home() {
           <span>{de ? 'Neue Mode' : 'New fashion'}</span><span className="text-accent">✦</span><span>{de ? 'Einzigartige Funde' : 'One-of-one finds'}</span><span className="hidden text-accent sm:inline">✦</span><span className="hidden sm:inline">{de ? 'Persönlich gestylt' : 'Personally styled'}</span><span className="hidden text-accent md:inline">✦</span><span className="hidden md:inline">GH₵ · Ghana</span>
         </div>
       </div>
+
+      <section className="wrap grid gap-8 py-16 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-24">
+        <div>
+          <p className="eyebrow mb-4">Niché / A point of view</p>
+          <h2 className="max-w-md font-serif text-4xl font-normal leading-[0.98] tracking-[-0.035em] md:text-6xl">A little classic.<br /><span className="italic text-accent">A little unexpected.</span></h2>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{de ? 'Von zurückhaltend bis ausdrucksstark — gute Kleidung folgt keinem einzigen Dresscode.' : 'From understated to expressive, good style never belongs to just one dress code.'}</p>
+        </div>
+        <div className="grid grid-cols-2 border-y border-border sm:grid-cols-3">
+          {[
+            ['01', 'The classics', 'font-serif'],
+            ['02', 'Off-duty', 'font-sans'],
+            ['03', 'After hours', 'font-serif italic'],
+            ['04', 'Sport & leisure', 'font-sans'],
+            ['05', 'The unexpected', 'font-serif italic'],
+            ['06', 'One of one', 'font-sans'],
+          ].map(([number, label, type]) => <div key={number} className="group flex min-h-[92px] flex-col justify-between border-b border-r border-border p-4 transition-colors hover:bg-secondary/70 sm:min-h-[112px] md:p-5">
+            <span className="text-[9px] tracking-[0.18em] text-muted-foreground">{number}</span>
+            <span className={cn(type, 'text-xl transition-transform duration-300 group-hover:translate-x-1 md:text-2xl')}>{label}</span>
+          </div>)}
+        </div>
+      </section>
 
       <section className="wrap grid grid-cols-2 gap-3 pt-8 md:grid-cols-4">
         {CATEGORIES.map((category, index) => (
