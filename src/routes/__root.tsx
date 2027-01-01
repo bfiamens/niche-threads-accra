@@ -135,6 +135,7 @@ function RootComponent() {
   const router = useRouter();
   const pathname = useLocation({ select: location => location.pathname });
   const isOwnerWorkspace = pathname === '/admin' || pathname === '/owner';
+  const isOriginalExperience = pathname === '/original';
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange(event => {
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
@@ -150,15 +151,15 @@ function RootComponent() {
       <I18nProvider>
         <WishlistProvider>
           <CartProvider>
-            {!isOwnerWorkspace && <BrandIntro />}
-            {!isOwnerWorkspace && <SiteHeader />}
+            {!isOwnerWorkspace && !isOriginalExperience && <BrandIntro />}
+            {!isOwnerWorkspace && !isOriginalExperience && <SiteHeader />}
             <main className="min-h-[60vh]">
               <Outlet />
             </main>
-            {!isOwnerWorkspace && <Newsletter />}
-            {!isOwnerWorkspace && <SiteFooter />}
-            {!isOwnerWorkspace && <ShoppingMusic />}
-            {!isOwnerWorkspace && <SignupCard />}
+            {!isOwnerWorkspace && !isOriginalExperience && <Newsletter />}
+            {!isOwnerWorkspace && !isOriginalExperience && <SiteFooter />}
+            {!isOwnerWorkspace && !isOriginalExperience && <ShoppingMusic />}
+            {!isOwnerWorkspace && !isOriginalExperience && <SignupCard />}
             <Toaster position="bottom-center" />
           </CartProvider>
         </WishlistProvider>
