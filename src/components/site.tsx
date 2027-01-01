@@ -1,5 +1,5 @@
 import { Link, useRouter, useLocation } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useI18n, type TKey } from '@/lib/i18n';
 import { useCart } from '@/lib/cart';
 import { useWishlist } from '@/lib/wishlist';
@@ -43,9 +43,22 @@ export function SiteHeader() {
   const path = useLocation({ select: location => location.pathname });
   const de = locale === 'de';
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav: [string, string][] = [['/shop', t('nav_shop')], ['/thrift', t('nav_thrift')], ['/outfits', 'Outfits'], ['/stories', 'Journal'], ['/help', t('nav_help')]];
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 backdrop-blur-md print:hidden">
       <div className="wrap grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 py-3 md:h-[82px] md:gap-x-7 md:py-0">
         <div className="flex items-center gap-1">
@@ -104,6 +117,7 @@ export function SiteHeader() {
         </div>
       </div>
     </div>}
+    </>
   );
 }
 
