@@ -139,8 +139,6 @@ const ProductIdRoute = ProductIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/original': typeof OriginalRoute
-  '/original': typeof OriginalRoute
-  '/original': typeof OriginalRoute
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/bag': typeof BagRoute
@@ -162,6 +160,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/original': typeof OriginalRoute
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/bag': typeof BagRoute
@@ -209,6 +208,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/original'
     | '/account'
     | '/auth'
     | '/bag'
@@ -251,6 +251,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/original'
     | '/_authenticated'
     | '/account'
     | '/auth'
