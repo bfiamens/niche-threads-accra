@@ -17,7 +17,10 @@ export function SignupCard() {
   const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
 
   useEffect(() => {
-    if (pathname !== '/') return;
+    if (pathname !== '/') {
+      setVisible(false);
+      return;
+    }
     if (window.localStorage.getItem(JOINED_KEY)) return;
     const dismissed = Number(window.localStorage.getItem(DISMISS_KEY) ?? 0);
     if (Date.now() - dismissed < 7 * 24 * 60 * 60 * 1000) return;
