@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useLocation } from '@tanstack/react-router';
 import { Check, X } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,17 +11,19 @@ const JOINED_KEY = 'niche-newsletter-joined';
 
 export function SignupCard() {
   const { locale } = useI18n();
+  const pathname = useLocation({ select: location => location.pathname });
   const de = locale === 'de';
   const [visible, setVisible] = useState(false);
   const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
 
   useEffect(() => {
+    if (pathname !== '/') return;
     if (window.localStorage.getItem(JOINED_KEY)) return;
     const dismissed = Number(window.localStorage.getItem(DISMISS_KEY) ?? 0);
     if (Date.now() - dismissed < 7 * 24 * 60 * 60 * 1000) return;
     const timer = window.setTimeout(() => setVisible(true), 30000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   function dismiss() {
     window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
