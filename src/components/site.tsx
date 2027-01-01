@@ -87,10 +87,10 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-    {menuOpen && <div id="niche-menu" className="fixed inset-x-0 top-[65px] z-40 max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-border bg-background shadow-2xl md:top-[82px]">
-      <div className="wrap grid gap-9 py-7 md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-12">
+    {menuOpen && <div id="niche-menu" className="fixed inset-x-0 top-[65px] z-40 h-[calc(100dvh-65px)] overflow-y-auto border-t border-border bg-[#f4f1ec] text-[#242321] shadow-2xl md:top-[82px] md:h-[calc(100dvh-82px)]">
+      <div className="wrap grid min-h-full gap-10 py-8 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:py-12">
         <div>
-          <p className="eyebrow mb-6">Niché — {de ? 'Entdecken' : 'Discover'}</p>
+          <div className="mb-8 flex items-center justify-between"><p className="text-[9px] uppercase tracking-[0.24em] text-[#746d64]">Niché / {de ? 'Entdecken' : 'Discover'}</p><span className="text-[9px] uppercase tracking-[0.2em] text-[#746d64]">01 — 05</span></div>
           <div className="flex flex-col">
             {[
               ['/shop', de ? 'Alle Stücke' : 'All pieces', '01'],
@@ -98,28 +98,28 @@ export function SiteHeader() {
               ['/outfits', 'Outfits & styling', '03'],
               ['/stories', 'Journal', '04'],
               ['/help', de ? 'Hilfe & Kontakt' : 'Help & contact', '05'],
-            ].map(([to, label, number]) => <Link key={to} to={to as '/shop' | '/thrift' | '/outfits' | '/stories' | '/help'} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-border py-3.5 font-serif text-3xl transition-colors hover:text-accent md:py-4 md:text-5xl"><span>{label}</span><span className="font-sans text-[10px] tracking-widest text-muted-foreground">{number} ↗</span></Link>)}
-            <div className="pt-7">
-              <p className="eyebrow mb-4">{de ? 'Nach Kategorie' : 'Shop by category'}</p>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-                {['Tops', 'Bottoms', 'Shoes', 'Accessories'].map((category) => <Link key={category} to="/shop" search={{ category }} onClick={() => setMenuOpen(false)} className="border-b border-border/70 pb-2 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground">{category} ↗</Link>)}
-              </div>
+            ].map(([to, label, number]) => <Link key={to} to={to as '/shop' | '/thrift' | '/outfits' | '/stories' | '/help'} onClick={() => setMenuOpen(false)} className="group flex items-baseline justify-between border-b border-[#d8d1c8] py-3.5 font-serif text-[clamp(2rem,5vw,4.4rem)] leading-none transition-colors hover:text-[#8b7355] md:py-4"><span className="transition-transform duration-300 group-hover:translate-x-2">{label}</span><span className="font-sans text-[10px] tracking-widest text-[#8a8278]">{number} ↗</span></Link>)}
+          </div>
+          <div className="pt-8">
+            <p className="mb-4 text-[9px] uppercase tracking-[0.22em] text-[#746d64]">{de ? 'Nach Bereich' : 'Shop by department'}</p>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+              {['Women', 'Men', 'Kids', 'Tops', 'Bottoms', 'Shoes', 'Accessories'].map((category) => <Link key={category} to="/shop" search={{ category }} onClick={() => setMenuOpen(false)} className="border-b border-[#d8d1c8] pb-2 text-[12px] transition-colors hover:border-[#8b7355] hover:text-[#8b7355]">{category} ↗</Link>)}
             </div>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-10 md:pl-12">
+        <div className="flex flex-col justify-between gap-10 border-t border-[#d8d1c8] pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
           <div>
-            <p className="eyebrow mb-5">{de ? 'Finde deinen Ausdruck' : 'Find your expression'}</p>
-            <p className="max-w-md font-serif text-4xl leading-[1.02] md:text-6xl">Not one look.<br/><span className="italic text-accent">Your own point of view.</span></p>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{de ? 'Von zeitlosen Basics bis zu besonderen Fundstücken. Entdecke, was zu dir passt.' : 'From considered essentials to unexpected finds. Explore the pieces that feel like you.'}</p>
+            <p className="mb-6 text-[9px] uppercase tracking-[0.22em] text-[#746d64]">{de ? 'Finde deinen Ausdruck' : 'A wardrobe without one dress code'}</p>
+            <p className="max-w-md font-serif text-4xl leading-[1.02] md:text-[clamp(3rem,5vw,5.2rem)]">Not one look.<br/><span className="italic text-[#8b7355]">Your own point of view.</span></p>
+            <p className="mt-6 max-w-sm text-[13px] leading-[1.8] text-[#746d64]">{de ? 'Von zeitlosen Basics bis zu besonderen Fundstücken. Entdecke, was zu dir passt.' : 'From old-school classics to streetwear, sport, statement pieces and unexpected finds. Dress in your own direction.'}</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-border pt-6 text-sm">
-            <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="hover:text-accent">Saved pieces ↗</Link>
-            <Link to="/bag" onClick={() => setMenuOpen(false)} className="hover:text-accent">Your bag ↗</Link>
-            <Link to={account.data ? '/account' : '/auth'} onClick={() => setMenuOpen(false)} className="hover:text-accent">Your account ↗</Link>
-            <Link to="/track" onClick={() => setMenuOpen(false)} className="hover:text-accent">Track an order ↗</Link>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-[#d8d1c8] pt-6 text-[12px]">
+            <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Saved pieces ↗</Link>
+            <Link to="/bag" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your bag ↗</Link>
+            <Link to={account.data ? '/account' : '/auth'} onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Your account ↗</Link>
+            <Link to="/track" onClick={() => setMenuOpen(false)} className="hover:text-[#8b7355]">Track an order ↗</Link>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Kumasi, Ghana · Delivered across Ghana</p>
+          <p className="text-[9px] uppercase tracking-[0.2em] text-[#746d64]">Kumasi, Ghana · Delivered across Ghana</p>
         </div>
       </div>
     </div>}
