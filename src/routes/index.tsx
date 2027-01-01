@@ -29,35 +29,48 @@ function Home() {
   return (
     <>
       <section className="wrap pb-8 pt-5 md:pb-12 md:pt-8">
-        <div className="grid overflow-hidden border-y border-border bg-background lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="relative flex min-h-[430px] flex-col justify-between px-2 py-8 md:px-8 md:py-10 lg:min-h-[650px] lg:py-14 lg:pl-12 lg:pr-10">
-            <div className="flex items-center justify-between">
-              <p className="eyebrow">Niché / Independent fashion / 001</p>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Kumasi, Ghana · Est. Niché</p>
+        <div className="relative grid overflow-hidden bg-[#eae5de] text-[#242321] lg:min-h-[690px] lg:grid-cols-[0.82fr_1.18fr]">
+          <div className="relative z-10 flex min-h-[480px] flex-col justify-between px-5 py-7 sm:px-8 md:min-h-[600px] md:px-12 md:py-10">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[9px] uppercase tracking-[0.24em]">Niché / Independent fashion</p>
+              <p className="text-[9px] uppercase tracking-[0.18em] text-[#6f6961]">Kumasi · Ghana</p>
             </div>
-            <div className="py-12">
-              <p className="mb-5 flex items-center gap-2 text-xs font-medium text-accent"><span className="h-px w-7 bg-accent" />{t('hero_eyebrow')}</p>
-              <h1 className="max-w-[590px] font-serif text-[58px] font-normal leading-[0.88] tracking-[-0.055em] sm:text-7xl lg:text-[88px] xl:text-[100px]">
-                {de ? <>Deine Art.<br /><span className="italic text-accent">Dein Niché.</span></> : <>Your style.<br /><span className="italic text-accent">Your Niché.</span></>}
+            <div className="py-14 lg:py-20">
+              <p className="mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#6f6961]"><span className="h-px w-8 bg-[#51453c]" />The Niché selection</p>
+              <h1 className="max-w-[560px] font-serif text-[64px] font-normal leading-[0.86] tracking-[-0.055em] sm:text-7xl md:text-[88px] xl:text-[104px]">
+                Dress like<br /><span className="italic text-[#51453c]">yourself.</span>
               </h1>
-              <p className="mt-7 max-w-[390px] text-[15px] leading-relaxed text-muted-foreground">{t('hero_lead')}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-6">
-                <Link to="/shop" className={btn}>{t('shop_now')}{arrow}</Link>
-                <Link to="/thrift" className={textLink}>{t('visit_thrift')}{arrow}</Link>
+              <p className="mt-7 max-w-[330px] text-[14px] leading-[1.8] text-[#625c55]">New expressions, considered essentials and one-of-one discoveries. Find the pieces that feel like you.</p>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <Link to="/shop" className="inline-flex h-12 items-center gap-5 bg-[#242321] px-6 text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#51453c]">Discover the edit <ArrowUpRight className="size-4" /></Link>
+                <Link to="/thrift" className="border-b border-[#51453c] pb-1 text-[11px] uppercase tracking-[0.14em]">One of one ↗</Link>
               </div>
             </div>
-            <a href="#new-in" className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground"><ArrowDownRight className="size-4 text-accent" />{de ? 'Entdecke die Auswahl' : 'Discover the edit'}</a>
+            <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em] text-[#6f6961]">
+              <span>New pieces · Individual finds</span><span>01 / Niché</span>
+            </div>
           </div>
-          <Link to="/shop" aria-label={de ? "Kollektion entdecken" : "Explore the collection"} className="editorial-frame group relative block min-h-[430px] overflow-hidden bg-secondary lg:min-h-[650px]">
-            <img src={hero.url} alt="Niché collection" fetchPriority="high" className="editorial-image absolute inset-0 h-full w-full object-cover object-[center_20%]" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-primary/65 to-transparent p-6 pt-24 text-primary-foreground md:p-8 md:pt-32">
-              <p className="max-w-[210px] font-serif text-2xl italic leading-tight">{de ? 'Sorgfältig gewählt, um gelebt zu werden.' : 'Chosen with care, made to be lived in.'}</p>
-              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-primary-foreground/50 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"><ArrowUpRight className="size-5" /></span>
+          <Link to="/shop" aria-label="Explore the Niché collection" className="editorial-frame group relative block min-h-[440px] overflow-hidden bg-[#d4c5b0] lg:min-h-[690px]">
+            <img src={hero.url} alt="Niché fashion selection" fetchPriority="high" className="editorial-image absolute inset-0 h-full w-full object-cover object-[center_20%]" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/55 to-transparent p-6 pt-28 text-white md:p-9 md:pt-36">
+              <p className="max-w-[220px] font-serif text-2xl italic leading-tight md:text-3xl">A different point of view on getting dressed.</p>
+              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"><ArrowUpRight className="size-5" /></span>
             </div>
           </Link>
         </div>
       </section>
 
+      <section className="wrap grid grid-cols-2 border-y border-border md:grid-cols-4">
+        {[
+          { name: 'Women', note: 'A considered edit', to: '/shop' as const },
+          { name: 'Men', note: 'The everyday and beyond', to: '/shop' as const },
+          { name: 'Kids', note: 'Small pieces, big character', to: '/shop' as const },
+          { name: 'Thrift', note: 'One of one', to: '/thrift' as const },
+        ].map((item, index) => <Link key={item.name} to={item.to} className="group flex min-h-[112px] flex-col justify-between border-b border-r border-border px-4 py-4 transition-colors hover:bg-secondary/60 sm:min-h-[132px] sm:px-6 sm:py-5 md:border-b-0 md:last:border-r-0">
+          <span className="text-[9px] tracking-[0.18em] text-muted-foreground">0{index + 1} / DISCOVER</span>
+          <span><span className="font-serif text-2xl sm:text-3xl">{item.name}</span><span className="mt-1 block text-[10px] text-muted-foreground">{item.note}</span></span>
+        </Link>)}
+      </section>
       <div className="overflow-hidden border-y border-border py-3">
         <div className="wrap flex items-center justify-between gap-5 whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.24em] text-muted-foreground md:text-[10px]">
           <span>{de ? 'Neue Mode' : 'New fashion'}</span><span className="text-accent">✦</span><span>{de ? 'Einzigartige Funde' : 'One-of-one finds'}</span><span className="hidden text-accent sm:inline">✦</span><span className="hidden sm:inline">{de ? 'Persönlich gestylt' : 'Personally styled'}</span><span className="hidden text-accent md:inline">✦</span><span className="hidden md:inline">GH₵ · Ghana</span>
